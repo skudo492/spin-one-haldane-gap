@@ -1,0 +1,74 @@
+\sect{Thermal initialization and short rings}\label{sec:start}
+The first inverse temperature is $b_0=25/2$. The following constants are exact terminating decimals:
+\[
+ c_0=1.00060246,\qquad
+ a_*=0.738,\qquad b_*=0.544,\qquad e_*=0.714,\qquad
+ v_*=0.855,\quad w_*=0.812 .
+\]
+Use the functions
+\begin{align*}
+ H(n)&=a_*^n+4 b_*^n+5 e_*^n+3(v_*^n+w_*^n),\\
+ I(n)&=a_*^n+b_*^n+2e_*^n,\qquad
+ Z^+(n)=c_0^n+H(n).
+\end{align*}
+These quantities concern the spatial spectrum, independently of any conjectural physical gap.
+
+\ssect{Support from moment filters}
+\begin{claim}\label{check:filters}
+At $b_0$ the following hold:
+\begin{align*}
+ A_{14}&<1+a_*^{14},& B_{14}&< b_*^{14},&
+ E_{14}&<e_*^{14},& V_{14}&<v_*^{14}+w_*^{14}.
+\end{align*}
+All entries of $A$ are strictly less than $c_0$, and every entry of $V$ belongs to $(-0.855,0.699)$.
+\end{claim}
+\begin{proof}[Calculation]
+Appendix~\ref{app:thermal} gives intervals for the $44$ traces, hence for each of the four lists' moments of orders $4$ through $14$. For a list $D$ and a proposed endpoint $c$ use a polynomial $P$ of degree five. The checker verifies
+\[
+ \sum_{i,j=0}^5 P_iP_j D_{4+i+j}< c^4 P(c)^2 .
+\]
+The left side equals $\sum_{\lambda\in D}\lambda^4P(\lambda)^2$. All coefficients of $P(c+\operatorname{sgn}(c)y)$ have the sign of the nonzero constant term or are zero. Thus an entry on the forbidden ray would already contradict the inequality. The three coefficient rows and the four moment tests are specified in \smcode{initial.py}, functions \smcode{ray} and \smcode{check\_table}. A way to search for the polynomials is to solve the Hankel system with entries $D_{4+i+j}$ and right side $(1,c,\ldots,c^5)$, rescale and round. The test uses only the resulting integers.
+\end{proof}
+
+We repeatedly use the following concentration inequality. Suppose nonnegative masses have sum at most $S$ and each is at most $A$. For $t\ge1$ the sum of their $t$th powers is at most
+\[
+ A^t+\max(0,S-A)^t.
+\]
+For $S\le A$ this is immediate. Otherwise a mass $A$ followed by $S-A$ majorizes the list if $S\le2A$. For larger $S$ the same upper bound follows by splitting off one saturated mass and discarding the cap on the remainder. One may first truncate to finite lists and then pass to the limit.
+
+At length $112$ the ground trial gives
+\begin{equation}\label{eq:g0}
+ w_0(b_0)\ge g_0,\qquad
+ g_0=\exp\{112 b_0(1.401484016598-a)\}>1+H(112).
+\end{equation}
+If $R_{b_0}\le1$, concentration on the fourteenth powers in $A$ and $V$ with respective caps $1$ and $v_*^{14}$, and simple concentration in $B,E$, give $Z_{112}(b_0)\le1+H(112)$. This contradicts~\eqref{eq:g0}. Hence there is exactly one entry above one in modulus, it is in $A$, and its sign is positive by odd traces. Removing its fourteenth power leaves less than $a_*^{14}$ in $A$. Consequently, for $n\ge14$,
+\begin{equation}\label{eq:initialbound}
+ 1<R_{b_0}<c_0,\qquad
+ \bar r_{b_0}(n)\le H(n),\quad \bar j_{b_0}(n)\le I(n),\quad
+ Z_n(b_0)\le Z^+(n).
+\end{equation}
+For the last bound the same absolute powers can be summed without dividing by $R_{b_0}^n$.
+
+\ssect{Signed interpolation for the shorter lengths}
+The crude remainder in~\eqref{eq:initialbound} loses information about the sign of $V_n$ at odd lengths. Here is a rational interpolation rule used to retain it.
+For $15\le n\le39$ odd, take each list $D$ and an upper support endpoint $c$. Divide
+\begin{equation}\label{eq:divide}
+ x^{n-4}=q(x)(x-c)\prod_{j=1}^5(x-y_j)^2+p(x),\qquad \deg p\le10.
+\end{equation}
+The quotient is the complete homogeneous polynomial of degree $n-15$ in the twelve variables $x,c,y_1,y_1,\ldots,y_5,y_5$. This follows by expanding the reciprocal of the monic divisor at infinity. A complete homogeneous polynomial of degree $d$ at real arguments $z_i$ equals $\mathbb E[(\sum_i z_i Y_i)^d]/d!$ for independent unit exponential variables $Y_i$, by the multinomial theorem. Thus $q(x)\ge0$ at odd $n$. On the support $x^{n-4}\le p(x)$, giving
+\[
+ D_n\le\sum_{i=0}^{10}p_i D_{4+i}.
+\]
+For the even lengths $16\le n\le48$ we do this only for $V$, now taking the lower endpoint $c=-0.855$. The degree $n-15$ is odd, so $q$ is nondecreasing in $x$ by the same expectation formula. The checker verifies $q(0.699)\le0$ for every such $n$, giving the same upper inequality. The nodes in \smcode{initial.py} are integers in units of $10^{-6}$.
+
+Let $Z^*(n)$ denote the upper endpoint of the raw untwisted trace for $4\le n\le14$, the signed bound from all four lists at the indicated odd lengths, and $Z^+(n)$ with the $V$ contribution replaced by its interpolation bound at the indicated even lengths. Elsewhere use $Z^+(n)$.
+
+\ssect{Verification up to length 192}
+\begin{claim}\label{check:short}
+For each integer $4\le n\le192$ a momentum-zero trial or a direct Rayleigh quotient gives $w_0(b_0)\ge g>0$ with $Z^*(n)<2g$. Put $W=Z^*(n)-g-S(\ell)$, using the momentum data for $n\ge15$. The following inequalities hold:
+\[
+ e^{b_0/3}\frac{Z^*(n)-g}{g}<1\quad(4\le n\le14),\qquad
+ e^{b_0/3}\frac{\max\{W,\ell_*+W/3\}}{g}<1\quad(15\le n\le192).
+\]
+\end{claim}
+This loop is \smcode{check\_short} in \smcode{initial.py}. At $n\le7$ the trial is obtained by applying $(nI-H_n)^{110}$ to the word of alternating $1,-1$ pairs, with a final zero when $n$ is odd. Its Rayleigh quotient is evaluated as an integer ratio. At $n\ge8$ it is the dimension-$26$ trial. The strict inequality $Z^*(n)<2g$ proves simplicity. The two tests bound $e^{b_0/3}w_1(b_0)/w_0(b_0)$, using~\eqref{eq:single} in the second. This proves $\Gap_n>1/3$ in this range. For $n=2$ the spectrum of $2h$ is $-4,-2,2$. For $n=3$ use $H_3=\frac12\vec S_{\rm tot}^{\,2}-3I$. Coupling two spins to $0,1,2$ and then adjoining the third shows a unique singlet and gap one. The $n=2$ singlet is also unique.

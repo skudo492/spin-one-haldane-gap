@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{sea}{HTML}{006E68}
+\definecolor{ink}{HTML}{122F49}
+\definecolor{slate}{HTML}{435F76}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+pdftitle={A 37/100 lower bound for the periodic spin-one Heisenberg gap},
+pdfauthor={AI-assisted research note, OpenAI Codex},
+pdfsubject={A computer-assisted proof proposal for independent review}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}SPIN-ONE HEISENBERG CHAIN}
+\fancyhead[R]{\sffamily\small\color{sea}A lower bound of 37/100}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Addendum \quad 1 January 2027 UTC \quad Unreviewed}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\secx}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\tagline}[1]{\par\smallskip\noindent{\color{sea}\bfseries\sffamily #1}\quad}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\base}{\textit{Base}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\ellv}{\boldsymbol{\ell}}
+\newcommand{\mono}[1]{{\small\texttt{#1}}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{first}
+\noindent{\color{sea}\small\bfseries\sffamily MATHEMATICAL PHYSICS \quad / \quad COMPUTER-ASSISTED PROOF PROPOSAL}\par
+\vspace{9pt}
+{\noindent\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}
+A 0.37 lower bound for the\\[2pt]periodic spin-one Heisenberg gap\par}
+\medskip
+\noindent{\color{slate}\small\sffamily AI-assisted addendum \enspace $\cdot$ \enspace OpenAI Codex \enspace $\cdot$ \enspace 1 January 2027 UTC}
+\medskip
+{\color{sea}\hrule height 1pt}
+\medskip
+\noindent
+This note extends the accompanying $0.35$ manuscript (\base, revision 2, \mono{proof.pdf}). It reuses that manuscript's finite data and bounds on the spatial spectrum. A multiplicity theorem for even antiferromagnetic rings limits the largest excited Gibbs weight. We use this constraint at a sequence of 29 inverse temperatures separated by factors of $9/8$. The comparison for arbitrarily large lengths then follows from an induction in \base.
+
+\secx{Claim and comparison}
+Use the physical spin-one matrices with $\sum_\alpha(S^\alpha)^2=2I$, exchange $J=1$ and no field. Write $E_0\le E_1\le\cdots$ for the eigenvalues with multiplicity of
+\[
+ H_L(g)=\sum_{j=0}^{L-2}\vec S_j\cdot\vec S_{j+1}
+       +\vec S_{L-1}\cdot(g\vec S_0),\qquad g\in\mathrm{SO}(3).
+\]
+Write $\gamma_L(g)=E_1-E_0$ and omit $g$ at the identity. The periodic sum counts the same bond twice for $L=2$.
+\begin{theorem}\label{th:main}
+For the ordinary periodic chain,
+\[
+ \boxed{\quad\gamma_L>37/100\quad\textnormal{for every even integer }L\ge 2.\quad}
+\]
+For every integer $L\ge2304$, $\gamma_L(g)>37/100$ for all proper rotations $g$. These conclusions include simplicity of the ground state.
+\end{theorem}
+In particular this gives the proposed bound on the \href{https://bigospeedrun.com/other/haldane-gap}{Big O Speedrun domain}, even $L\ge2304$ with $g=I$. Taking a lower limit over lengths gives a non-strict bound. The limiting value is not determined.
+
+\tagline{Prior work.}
+Lutz's public submission \cite{lutz} already states $0.35$ on all ordinary rings and reports a bound above $0.3502176$ on even rings from $8200$. That submission prompted our use of the triplet result. The separate claim of \base{} for all rotations from length $150$ remains at $0.35$.
+
+\tagline{Scope.}
+The new finite tests use rational arithmetic in \mono{certificate/even\_gap.py}. The proof requires the mathematical arguments in both manuscripts and the correct generation of the input data. This note has no independent peer review or Lean formalization.
+
+\clearpage
+\secx{Three equal leading excited weights}
+We give the needed specialization of the triplet argument of \cite{yuan,order,lutz}. It applies only to \emph{even, unrotated} rings here.
+
+\begin{lemma}\label{lem:triplet}
+The first excited energy of an ordinary even ring of length at least four has multiplicity at least three.
+\end{lemma}
+\noindent\textit{Proof.}
+Use two spin-$1/2$ factors per site, symmetrized by projection. The spin at each site is their sum. Give every configuration sign $(-1)^k$ where $k$ counts up spins on one sublattice. The sign is constant within each site occupation. Let $V$ embed the physical basis in the strand basis by normalized symmetrization, and $H'$ denote the signed physical Hamiltonian. For $r>0$ put $D=V e^{-rH'}V^*$. The exchange on each bond is the sum of the four strand exchanges, which together commute with both site symmetrizers.
+
+For a strand matrix $K$ associate the multiaffine polynomial
+$\sum_{A,B}K_{AB}x^A u^{B^c}$, using the up-spin sets as indices. We need it to be nonzero when every variable has positive imaginary part. The one-strand identity gives $x+u$. For two strands, direct expansion gives the signed exchange heat factor at time $s\ge0$ and the within-site symmetrizer, up to positive scalars, as
+\[
+ (x+u)(y+v)+\tfrac{e^s-1}{2}(x+y)(u+v),\qquad
+ xy+uv+\tfrac12(x+y)(u+v).
+\]
+Each quadratic is nonpositive on $x+y+u+v=0$ over the reals, as follows by completing squares. If it vanished at $a+ib$ with $b>0$ entrywise, $a,b$ would be orthogonal for its bilinear form and have equal positive quadratic values. Their span would contradict the hyperplane bound.
+
+To multiply matrices, multiply their polynomials, identify each intermediate pair of variables, and keep the coefficient linear in each shared variable. The complementary exponent enforces equality of the shared sets. This preserves stability up to zero. Indeed differentiation preserves stability by Gauss--Lucas, and specialization to zero follows by a limit from above and Hurwitz's theorem. In the differentiation step the leading coefficient is stable or identically zero by taking the variable to $i\infty$ after division by its highest power, so the degree cannot drop at interior points. The product formula for the heat operator, followed by projection, gives stability of the nonzero polynomial of $D$ by Hurwitz. Also $D$ is positive semidefinite and entrywise nonnegative.
+
+Let $A=I\cup\{i\}$ and $A'=I\cup\{j\}$ have half the strands up, and $B=A\cup A'$. Put $d_S=D_{SS}$ and $z=D_{AA'}$. Fix all strand occupations outside $i,j$ by coefficient extraction in the two sets of variables. Conservation of total magnetization gives the stable polynomial
+\[
+ d_Bxy+d_Iuv+d_Axv+d_{A'}yu+z(xu+yv).
+\]
+For real $y,u>0$, solving this equation for $v$ as a function of $x$ shows that
+$(d_By+zu)(zy+d_Iu)\ge d_A d_{A'}yu$.
+Otherwise the real fractional linear map would send the upper half-plane into itself, contradicting stability after real specialization.
+\clearpage
+\noindent\textit{Proof of Lemma~\ref{lem:triplet}, continued.}
+All diagonals are positive since no strand basis vector projects to zero. Taking $y=\sqrt{d_I},u=\sqrt{d_B}$ gives $\sqrt{d_A d_{A'}}\le z+\sqrt{d_I d_B}$. Positive semidefiniteness gives the other side, so
+\begin{equation}\label{eq:minor}
+ 0\le d_A d_{A'}-z^2\le 2\sqrt{d_A d_{A'}d_I d_B}.
+\end{equation}
+Let $\eps_m$ be the lowest energy in the sector of magnetization $m$, and $\eps_{0,2}$ the second energy in sector zero. The signed physical hopping terms are nonpositive and their graph within each sector is connected. Indeed transpositions along the connected strand graph generate all permutations, and their allowed moves project to site occupations. The sector ground vector is therefore simple and strictly positive in this basis. In sector zero it has nonzero overlap with a product of singlets on a perfect matching, whose signed coefficients have one sign. Since total spin commutes with the original Hamiltonian, the sector ground state has spin zero. Every multiplet contains a sector-zero state, so this is the unique global ground state.
+
+Choose orthonormal lowest and second vectors in sector zero and embed them with $V$. Some neighboring $A,A'$ have a nonzero two-row minor of these vectors, since a constant ratio along all edges would contradict orthogonality. In the expansion of the determinant on the left of~\eqref{eq:minor} by Cauchy--Binet all summands are nonnegative. The chosen minor gives a lower bound $c e^{-r(\eps_0+\eps_{0,2})}$ for some $c>0$ independent of $r$. The right side is at most $2 e^{-r(\eps_0+(\eps_1+\eps_{-1})/2)}$ by sector operator norms. Letting $r\to\infty$ gives $\eps_{0,2}\ge\eps_1$ by spin reversal. A multiplet at $\eps_1$ contains a sector-zero vector and has dimension at least three. This proves the lemma. \hfill$\square$
+
+\secx{Allocation among the excited levels}
+Write $x_i=e^{-b(E_i-E_0)}$ for $i>0$, in descending order, and $M_b(n)=\sum_i x_i$. On these rings $x_1=x_2=x_3$, so for any $t\ge1$,
+\begin{equation}\label{eq:plain}
+ x_1\le M_b(n)/3,\qquad M_{tb}(n)\le3(M_b(n)/3)^t .
+\end{equation}
+Suppose $M_b(n)\le s$ and we have a sorted list of lower bounds $v_i$ from distinct excited eigenvectors, padded by zeros. Sorting preserves the coordinatewise inequalities $v_i\le x_i$. Assume $v_1=v_2=v_3$. Put $w=s-\sum v_i$. Then
+\begin{equation}\label{eq:reserve}
+ M_{tb}(n)\le3(v_1+w/3)^t+\sum_{i>3}v_i^t .
+\end{equation}
+Indeed the vector $y$ on the right before taking powers dominates the first three partial sums since $3x_1\le s-\sum_{i>3}v_i$. Each later partial sum of $x$ is at most $s$ minus the corresponding tail of $v$. To see explicitly why this suffices, take any $u\ge0$. The ordering gives
+\[
+ \sum_i(x_i-u)_+ = \max_{k\ge0}\left(\sum_{i=1}^{k}x_i-ku\right)
+ \le\max_{k\ge0}\left(\sum_{i=1}^{k}y_i-ku\right)=\sum_i(y_i-u)_+ ,
+\]
+where $k$ runs up to the common vector length. For $t>1$ integrate against $t(t-1)u^{t-2}\dd u$, observing that
+$t(t-1)\int_0^z(z-u)u^{t-2}\dd u=z^t$.
+The case $t=1$ is the assumed total bound. It is unnecessary to identify the actual first three vectors with the chosen trial sectors.
+
+\clearpage
+\secx{Reusing the spatial bounds}
+In the notation of \base{} put $Z_n(b)=\Tr e^{-b(H_n+1.401482nI)}$, $R_b$ the spatial spectral radius, $r_b(n)=Z_n(b)/R_b^n-1$, and $d_b=2\log R_b-\log R_{2b}$. On an even ring $r_b(n)\ge0$. Sections 2 and 3 of \base{} give
+\begin{align}
+ F_b(n)&=\log(Z_n(b)^2/Z_n(2b))\le nd_b+2r_b(n),\nonumber\\
+ nd_b&\le 2M_b(n)+r_{2b}(n),\\
+ F_b(n)\le x<\log 2\quad &\Longrightarrow\quad M_b(n)\le U(x)
+ =\frac{2(1-e^{-x})}{(1+\sqrt{2e^{-x}-1})^2}.\nonumber
+\end{align}
+The next construction only uses the already proved bounds in Table 2 of \base. We never replace the pressure caps used to establish that table by smaller ones.
+
+\tagline{Interpolation.}
+For one row let $a$ be its inverse temperature, $D$ the larger of its two pressure caps and $\rho,\tau$ the incoming rates, starting at $0.87466,0.846$. Let $m,u,\rho',\tau'$ be its two lengths and two output rates. For every row the checker verifies
+\[
+ e^{mD/2}(1+3\rho^m)-1<3(\rho')^m<1,\qquad
+ e^{uD/2}(1+\tau^u)-1<(\tau')^u.
+\]
+For $1\le t\le2$, divide each Gibbs weight at temperature parameter $a$ by $R_{2a}^{n/2}$. Apply $z^t\le(2-t)z+(t-1)z^2$ and $R_{ta}\ge R_{2a}^{t/2}$. This gives the interpolation inequality (8.2) of \base, both for $Z_n$ and the half-turn average $J_n$. At $m$ it gives $r_{ta}(m)\le3(\rho')^m$, hence a simple leading entry. At $u$ it gives $j_{ta}(u)\le(\tau')^u$. Lemma 1 of \base{} now gives the same absolute envelope $3(\rho')^n$ for every $n\ge m$ at every intermediate temperature.
+
+\tagline{Definition of $P(b,n)$.}
+Use the first row with $a\le b\le2a$. Put $P(b,n)=3(\rho')^n$ if $n\ge m$. For shorter even $n$ that still meet the incoming length threshold, use
+\[
+ P(b,n)=e^{nD}(1+3\rho^n)^2-1.
+\]
+This follows from $Z_n(b)\le Z_n(a)^{b/a}$ and $b\log R_a/a-\log R_b\le b d_a/(2a)\le D$. In both cases $r_b(n)\le P(b,n)$ for even $n$. Only the first case is used to bound absolute remainders on intervals of arbitrary parity.
+
+\tagline{First pressure at 25.}
+At length $112$ use the two alternatives for the ground lower bound $g$, trial floors $\ell_i$, excess budget $W$, caps $z_i$ and multiplicities $c_i$ of Sections 5 and 7 of \base. These are absolute weights at $b_0=25/2$. The variance argument there applies before the choice of the next power.
+
+\clearpage
+\secx{Three initial pressure estimates}
+Use the box calculation of \base{} at exponent two. With $S(v)=\sum c_i v_i$, let $y_i\in\{0,z_i\}$ for $i=0,1,2$ and $h=W-y_0-y_1-y_2$. Then
+\[
+ Q=\frac2{g^2}\left[S(\ell^2)+\max_y\left\{
+ \sum_{i=0}^2(2\ell_i y_i+y_i^2/c_i)+
+ \max\{h^2,2\ell_3 h+h^2/6\}\right\}\right]
+\]
+bounds $2M_{25}(112)$. The three excess coordinates range over the same box, and convexity again reduces the maximization to its eight vertices. For the residual at $50$, take $r=3(0.88770)^{112}$ and $D_2=2.05\cdot10^{-9}$. The ratio $50/(175/4)$ is $8/7$. The power inequality and the nonpositive third derivative of $(1+r)^{8/7}$ give
+\[
+ d_{25}\le\frac{Q+e^{112(4/7)D_2}(1+8r/7+4r^2/49)-1}{112}.
+\]
+
+\tagline{Reversing the order of the first two powers.}
+Raise the temperature parameter from $25$ to $175/4$ by the factor $7/4$, then to $175/2$ by the factor two. Use the following two transitions. $C$ bounds the old radius $R_b$ and the columns distinguish the cases in \base.
+\[
+\begin{array}{rrrrcc}
+ b&t&n&\text{trial source}& C_{\rm A}&C_{\rm B}\\\hline
+ 25&7/4&192&\texttt{rings.json}&1.000077&1.000143\\
+ 175/4&2&328&\texttt{magnon328.json}&1.000067^2&1.000125^2
+\end{array}
+\]
+Indeed at $175/8$ the radius caps are $1.000067,1.000125$. Their eighth powers are below the seventh powers of the first row's caps. This gives the comparison at $25$ by the power inequality.
+
+Given the current upper bound $D_b$, take $s=U(nD_b+2P(b,n))$. A shifted trial energy upper bound $E$ supplies $\exp(-bE)/[C^n(1+P(b,n))]$ as a lower bound on the ratio to the ground weight. Use three copies at momentum $\pi$ and six at each subsequent momentum as in Section 3 of \base. Round down and check that the first three floors are maximal. Writing $A_t$ for the right side of~\eqref{eq:reserve}, we have
+\[
+ d_{tb}\le [2A_t+P(2tb,n)]/n .
+\]
+The following are rounded-up summaries. The code propagates its calculated upper bounds.
+\[
+\begin{array}{c|ccc}
+ & d_{25} & d_{175/4}&d_{175/2}\\\hline
+ \mathrm A&4.955\cdot10^{-6}&1.965\cdot10^{-9}&4.626\cdot10^{-17}\\
+ \mathrm B&4.875\cdot10^{-6}&1.904\cdot10^{-9}&4.401\cdot10^{-17}
+\end{array}
+\]
+For each of the last two columns retain the larger calculated cap. The remaining argument needs no further tensor contractions.
+
+\clearpage
+\secx{Fractional steps and the unbounded range}
+Let $\beta_i=(175/2)(9/8)^i$ for $0\le i\le29$, with $D_0$ the new upper bound at $175/2$. This indexing is local to the addendum. For $i=1,\dots,29$ the lengths $n_i$ are, in order,
+\[
+\begin{array}{rrrrrrrrrr}
+404&448&496&540&602&684&762&850&948&1058\\
+1170&1324&1480&1656&1854&2078&2318&2614&2932&3288\\
+3690&4140&4638&5224&5866&6588&7402&8316&9334&
+\end{array}
+\]
+At $n=n_i$ compute $x=nD_{i-1}+2P(\beta_{i-1},n)<10^{-4}$. Since $U(x)\le x/[2(1-x)^2]$ in this range,~\eqref{eq:plain} permits the update
+\begin{equation}\label{eq:rec}
+ D_i=\frac{6\left[x/(6(1-x)^2)\right]^{9/8}+P(2\beta_i,n)}{n},
+ \qquad d_{\beta_i}\le D_i,
+\end{equation}
+with upward rounding. Each step is on an even periodic ring.
+
+\tagline{Finite cover.}
+For even lengths up to 170 use the direct $L=2$ spectrum and the trace bounds $Z^*(L)$ and ground floors $g$ of \base, Section 4. For $4\le L\le14$ use $(Z^*(L)-g)/(3g)$ to bound the first excited ratio. For $16\le L\le170$ use $(\ell_*+W/3)/g$ with the same floors as in \base, by the first partial sum argument in Section 3 above. Multiplication by $e^{(25/2)(37/100)}$ gives a value below $0.993$ in every case.
+
+For each row below take $x=hD_b+2P(b,l)$ on even rings. For the rows allowing all rotations, add $P(2b,l)/(1-P(2b,l))$ to $x$, using (8.1) of \base. The last column bounds $e^{37b/100}U(x)/c$, with $c=3$ only in the even periodic rows. At $875/16$ use the bound $2.52\cdot10^{-11}$ of \base, Section 7.4.
+\[
+\begin{array}{llrrrc}
+\text{condition}&b&l&h&c&\text{upper bound}\\\hline
+\text{even periodic}&175/4&172&254&3&.906\\
+\text{even periodic}&875/16&256&308&3&.794\\
+\text{even periodic}&\beta_0&310&700&3&.703\\
+\text{even periodic}&\beta_6&702&1700&3&.664\\
+\text{even periodic}&\beta_{12}&1702&2302&3&.331\\
+\text{all rotations}&\beta_{16}&2304&4439&1&.826\\
+\text{all rotations}&\beta_{21}&4440&9400&1&.436
+\end{array}
+\]
+
+\tagline{Induction.}
+At $b=\beta_{29}$, $N=9400$, $x=5\cdot10^{-430}$, we check $ND_{29}<0.424x$, $P(b,N)<x/8$ and $16xe^{37b/100}<0.754$. Thus Lemma 5 of \base{} applies with $\Delta=37/100$. Its proof updates ordinary even moments. Section 8.1 of \base{} gives the sign-free estimate on each doubled interval for every rotation without using any spin multiplicity on the rotated ring. This proves Theorem~\ref{th:main} subject to the finite checks. \hfill$\square$
+
+\clearpage
+\secx{What to verify}
+\tagline{Base evidence.}
+The thermal and trial inputs are the ones in \base. This extension requires both branches of that proof, including the intermediate-temperature estimate and the variance bounds. It uses only ordinary, even rings to derive the additional pressure estimates. The equal leading weights of Lemma~\ref{lem:triplet} are essential at those steps.
+
+\tagline{Arithmetic.}
+The program \mono{certificate/verify.py} first tests the base inequalities and then calls \mono{even\_gap.py}. The exponentials, square roots and powers $7/4$ use the outward bounds described in \base, Appendix D. In~\eqref{eq:rec} we use rational ceilings on the grid of step $10^{-560}$ for small residuals, upper bounds on $M$, fractional powers and pressures. To enclose $z^{9/8}$ from above let $s=10^{560}$ and find the integer $k$ satisfying
+\[
+ k^8\le z^9s^8<(k+1)^8 .
+\]
+Use $(k+1)/s$. Both comparisons are checked with integer arithmetic. Printed decimals are for inspection. No rounded display value is substituted for a computed cap.
+
+\tagline{Cross-check.}
+The diagnostic \mono{diagnostics/threefold.py} uses a separate implementation of the new pressure and interval calculations with 3072-bit Arb balls, direct powers and the exact purity function. The shorter even rings are covered separately by \mono{diagnostics/finite\_from\_tex.py}. These are internal replications. Neither program certifies the underlying analytic steps.
+
+\tagline{Attribution and review.}
+This work used OpenAI Codex for mathematical research, code, testing and writing. The base article gives the original spatial-transfer, trial-state and four-rotation references. Our use of a triplet at the gap is based on the following public work, especially Section 6 of \cite{lutz}. The $0.37$ result is an unreviewed computer-assisted claim. We make no claim of independent external verification or absolute priority.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{yuan} Spin-two Haldane conjecture project.
+\href{https://github.com/yuand17/Computer-Assisted-Proof-of-Spin-2-Haldane-Conjecture/blob/060ed850fb1cf0687dbc50a6eb8571140ea6b46d/paper/spin2-en.tex}{Spin-two paper}, proposition on the order of the sector minima, revision \mono{060ed850fb1c}. The stability argument for strand heat kernels is used here for two strands per site.
+\bibitem{order} CertifiedGaps working note.
+\href{https://github.com/lm1909/CertifiedGaps/blob/08935cd3bd39d3cc4d74002d900c43e3477cee7e/supplementary/general-spin/general-spin-gap.tex}{\emph{Spectral gaps for arbitrary spin: a reduction, an obstruction, and a ladder theorem}}, Theorem 1, 22 December 2026.
+\bibitem{lutz} M. Lutz.
+\href{https://github.com/LionSR/CertifiedGaps/pull/200}{CertifiedGaps, pull request 200}, 31 December 2026.
+\href{https://github.com/lm1909/CertifiedGaps/blob/08935cd3bd39d3cc4d74002d900c43e3477cee7e/code/models/spin1_all_lengths/METHOD.md}{Method and proof}, revision \mono{08935cd3bd39}.
+\end{thebibliography}
+\end{document}

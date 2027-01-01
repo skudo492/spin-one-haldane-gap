@@ -1,0 +1,72 @@
+\sect{Using a lower bound on the population of excited states}\label{sec:weights}
+For an untwisted ring of length $n$, order the unnormalized shifted weights $w_i(b)=\exp[-b(E_i(n)+an)]$ in decreasing order, and set
+\[
+ M_b(n)=\sum_{i>0}w_i(b)/w_0(b).
+\]
+The use of a ground weight does not presuppose simplicity. If $M_b(n)<1$ then the ground eigenvalue is simple. Always
+\[
+ e^{-b\Gap_n}\le M_b(n),\qquad F_b(n)\le 2\log(1+M_b(n))\le 2M_b(n).
+\]
+
+\begin{lemma}[Purity]\label{lem:purity}
+If $F_b(n)\le x<\log 2$, the ground state is unique and
+\begin{equation}\label{eq:purity}
+ M_b(n)\le U(x):=
+ \frac{2(1-e^{-x})}{(1+\sqrt{2e^{-x}-1})^2}.
+\end{equation}
+For $t\ge1$, $F_{tb}(n)\le 2M_b(n)^t$.
+\end{lemma}
+\begin{proof}
+Let $p$ be the largest normalized Gibbs probability. The purity is $e^{-F_b(n)}$ and is at most $p$. Thus $p>1/2$. It is also at most $p^2+(1-p)^2$. Solving for $p$ and taking $(1-p)/p$ gives~\eqref{eq:purity}. Raising the ratios to the power $t$ proves the second assertion.
+\end{proof}
+
+The last assertion allows all the excited weight to concentrate on one state. We now limit this loss. Suppose there are trial vectors of total $S^z=1$ at the distinct momenta $2\pi k/n$ with
+\[
+ k=\lceil n/2\rceil+j<n,\qquad j=0,\ldots,K.
+\]
+Let $e_j$ be upper bounds on their Rayleigh quotients for $H_n+anI$. In the same momentum and magnetization sector there is an eigenvector of energy at most $e_j$ in shifted units. Applying the total lowering operator once and twice gives two nonzero eigenvectors at that energy with magnetizations zero and minus one. Indeed, on magnetization one the squared norm of the lowered vector exceeds the squared norm of the raised vector by twice the original norm squared. On the lowered vector the two squared norms agree and the raised vector is nonzero by adjointness. Lowering commutes with the Hamiltonian and translation.
+
+Complex conjugation in the weight basis pairs $k$ and $n-k$, preserving energy and magnetization. This produces disjoint groups of equal weights of sizes
+\begin{equation}\label{eq:counts}
+ c_j=3\quad\text{if }2k=n,\qquad c_j=6\quad\text{otherwise}.
+\end{equation}
+An energy coincidence between different groups is harmless. If the ground state is unique, none of these groups contains the ground state. Even before simplicity, a momentum-zero ground \emph{trial} ensures an extra eigenvalue, separate from all the listed groups, of energy no higher than its trial energy.
+In particular, this reasoning requires no prediction of the quantum numbers of the actual first excitation.
+
+Write $S(v)=\sum_j c_j v_j$ and suppose each indicated member in group $j$ has weight at least $\ell_j>0$. We generally take $\ell_j$ slightly below $e^{-b e_j}$ to permit exact rational computation.
+\begin{lemma}[Convex allocation]\label{lem:allocation}
+Let $s$ bound from above the sum of the weights under consideration, including all the groups. Put $W=s-S(\ell)$ and $\ell_*=\max_j\ell_j$. Then each weight is at most
+\begin{equation}\label{eq:single}
+ \max\{W,\ell_*+W/3\}.
+\end{equation}
+The sum of their $t$th powers for $t\ge1$ is at most
+\begin{equation}\label{eq:hot}
+ \mathcal B_t(s,\ell)
+  :=S(\ell^t)+\max\{W^t,\,3[(\ell_*+W/3)^t-\ell_*^t]\}.
+\end{equation}
+If an extra, unlisted weight is at least $\ell_*$, another bound for the power sum is
+\begin{equation}\label{eq:all}
+ \mathcal A_t(s,\ell):=(s-S(\ell))^t+S(\ell^t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+After assigning the lower bounds, the excess mass is at most $W$. Giving an amount $y$ to a group of size $c$ adds it in equal shares. The increase in the sum of powers is
+$c[(\ell+y/c)^t-\ell^t]$. This proves~\eqref{eq:single}. The increase is convex in $y$, increases with $\ell$, and decreases with $c$ at fixed $y,\ell$, as is seen by integrating $t(\ell+v/c)^{t-1}$ from $0$ to $y$. A convex objective on the simplex of excess allocations attains its maximum at a vertex. Concentrating everything on one unlisted state, or on one group with $c\ge3$, gives~\eqref{eq:hot}. In the last case of the lemma first assign $\ell_*$ to the extra weight. Putting every remaining unit there is optimal by the same argument and yields~\eqref{eq:all}.
+\end{proof}
+
+There are two distinct uses of these bounds. For an absolute upper bound $Z_n(b)\le z$ and a ground weight at least $g$, simplicity follows if $z<2g$. Taking the excited weights alone gives
+\begin{equation}\label{eq:direct}
+ F_{tb}(n)\le 2\mathcal B_t\big((z-g)/g,\ell/g\big).
+\end{equation}
+Here all excited weights were divided by the \emph{lower bound} $g$ before applying the lemma, which can only enlarge their ratios to the true ground weight. In contrast, if $M_b(n)\le s$ and $w_0(b)\le G$, we apply the lemma directly to the true ratios with lower bounds $\ell/G$. This yields
+\begin{equation}\label{eq:rel}
+ F_{tb}(n)\le 2\mathcal B_t(s,\ell/G).
+\end{equation}
+Finally~\eqref{eq:all} applies to the entire shifted partition function, including the ground weight, when propagating a spatial estimate.
+
+\lbl{Trial data.}
+The finite matrix-product construction is specified in Appendix~\ref{app:trials}.
+The data cover all $8\le n\le192$ and a longer length $328$. For example at $n=112$ the first four shifted bounds $e_j$ are
+$0.410388325$, $0.433067420$, $0.494743336$ and $0.582701243$.
+At that length a separate translation-invariant trial has unshifted energy per bond strictly below $-1.401484016598$.
+All these finite variational inequalities have the direction needed to put \emph{lower} bounds on Gibbs weights.

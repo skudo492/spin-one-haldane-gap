@@ -1,0 +1,80 @@
+\sect{Thermal computation}\label{app:thermal}
+This appendix specifies the finite evaluation for $4\le n\le14$ at $b_0=25/2$. In particular the large $n=14$ calculation is a full sum, with no truncation of the list of low-lying physical eigenvalues.
+
+\ssect{Twists, blocks and spectral interval}
+A word $s\in\{-1,0,1\}^n$ has diagonal energy $\sum_i s_i s_{i+1}$. Every legal change adding one on a site and subtracting one on its neighbor has matrix element one. On the closing bond multiply the two directions by $\zeta$ and $\bar\zeta$, with
+\[
+ \zeta\in\{1,-1,e^{2\pi i/3},i\}.
+\]
+This gives the required rotation angles by spin covariance. Reversing the choice of direction conjugates the whole matrix. Use blocks of fixed magnetization $m=\sum_i s_i$. The comparison matrix $H^-$ keeps the diagonal and uses $-1$ for all nonzero off-diagonal moves. For every vector $\psi$,
+\[
+ \langle\psi,H_n(g)\psi\rangle\ge
+ \langle|\psi|,H^-|\psi|\rangle .
+\]
+The integer test in \smcode{spin.hpp} proves $H^-\ge-c_n I$ with $c_n=(64-B)/A$, where $A=4$ through $n=13$ and $A=3$ for $n=14$. The table gives $B$.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ n&4&5&6&7&8&9&10&11&12&13&14\\\hline
+ B&39&35&29&24&18&13&7&2&-4&-9&5
+\end{array}
+\]
+For each block the test constructs a strictly positive integer vector $z$. Starting with ones, it increases each entry as necessary to the ceiling of the neighbor sum divided by $c_n+H^-_{ii}$. Symmetries accelerate the search. The final test checks
+\[
+ (64-B+A H^-_{ii})z_i\ \ge\ A\sum_{j\sim i}z_j
+\]
+on every word in the block, with moves counted with multiplicity. This implies the quadratic form bound by applying $2|x_i x_j|\le(z_j/z_i)|x_i|^2+(z_i/z_j)|x_j|^2$ on each edge. The positive-vector test is common to all twists. Since the largest bond eigenvalue is one, $H_n(g)\le nI$. Thus
+\[
+ X=(BI-AH_n(g))/64,\qquad -I\le X\le I .
+\]
+Here $X$ is a finite physical matrix, distinct from the spatial operator $X_b$.
+
+\ssect{Polynomial approximation with positive coefficients}
+Set $Q_*=2^{53}$, $t=32b_0/A$, and $f(x)=e^{t(x-1)}$, so
+\[
+ f(X)=e^{-b_0(H_n(g)+c_n I)/2}.
+\]
+If $J$ is Poisson of mean $t$ and $Y$ is a sum of $J$ independent unbiased signs, then
+$f(\cos\theta)=\mathbb E\cos(Y\theta)$. The Chebyshev coefficients of $f$ are the probabilities $\Pr(|Y|=k)$. The code conditions on $J\le512$ and computes the resulting probabilities $p_k$ by exact binomial summation. The missing Poisson probability is bounded using
+\[
+ \Pr(J>512)\le
+ \frac{t^{512}/512!}{\sum_{j=0}^{512}t^j/j!}
+ \frac{t}{513}\frac1{1-t/514}<10^{-80}.
+\]
+Take $c_k=\lfloor Q_*p_k\rfloor$, ending at the last nonzero entry $K$. The degrees are $84$ and $97$ for $A=4,3$ respectively. With $T_k$ the Chebyshev polynomials of the first kind,
+\[
+ \left\|f(X)-Q_*^{-1}\sum_{k=0}^{K}c_k T_k(X)\right\|
+ \le \epsilon_c:=1-Q_*^{-1}\sum_{k=0}^{K}c_k+2\,(\text{Poisson tail bound})<10^{-13}.
+\]
+The coefficients also satisfy $\sum_k k c_k/Q_*\le\sqrt t$, either directly or by the conditional second moment.
+
+\ssect{Rounded integer recurrence}
+Each source $e$ is a word vector within a block of dimension $d$. Work in real integer coordinates for the first two twists, in $u+v e^{2\pi i/3}$ for the third and in $u+vi$ for the fourth. Starting with $u_{K+1}=u_{K+2}=0$, compute backwards
+\begin{align*}
+ u_k&=c_k e+\operatorname{round}(2Xu_{k+1})-u_{k+2},\quad k=K,\ldots,1,\\
+ z&=2c_0 e+\operatorname{round}(2Xu_1)-2u_2 .
+\end{align*}
+Rounding uses $\lfloor(v+16)/32\rfloor$ on the integer numerator in each coordinate. Its physical complex error is at most one per vector entry, including the nonorthogonal Eisenstein coordinates.
+The exact recurrence is Clenshaw evaluation. An error at step $k\ge1$ contributes $T_k(X)$ times that error in $z/2$. This follows from the second-kind recurrence and $x U_{k-1}(x)-U_{k-2}(x)=T_k(x)$ with $U_{-1}=0$. The last error contributes half its value. Hence
+\begin{equation}\label{eq:noise}
+ \|z/(2Q_*)-f(X)e\|_2\le
+ \epsilon_c+(K+1)\sqrt d/Q_* =:\epsilon_d.
+\end{equation}
+
+For clarity, the fixed-width arithmetic can be justified before running it. At any $k\ge1$ the contribution from $c_j$ to $u_k$ is $c_j U_{j-k}(X)e$ for $j\ge k$, and earlier rounding errors propagate with the same polynomial. The bound $\|U_i(X)\|\le i+1$ gives
+\[
+ \|u_k\|_2/Q_* \le \sqrt t+(K+1)^2\sqrt d/Q_*<12.9
+\]
+since $d\le616227$, $K\le106$ and $t\le163$. Each real coordinate array has norm below $15Q_*$, allowing the factor $2/\sqrt3$ for the Eisenstein basis. Each partial sum of at most $28$ distinct neighbors has coordinate magnitude at most $6\cdot15Q_*$ by Cauchy--Schwarz. For a rotated seam coordinate the same projection bound holds, also during the two additions encoding an Eisenstein rotation. The diagonal multiplication is bounded by $(|B|+nA)15Q_*$, the neighbor multiplication by $4\cdot6\cdot15Q_*$ and the combined numerator by $64\cdot15Q_*$ since $\|X\|\le1$. These bounds, including the rounding offset, fit signed $64$-bit integers. After division the remaining additions also fit. Induction therefore validates the recurrence with these rounding errors.
+
+The raw quantity for one column is $2\|z\|_2^2$. In the Eisenstein case it is summed as $u^2+v^2+(u-v)^2$ per entry. Equation~\eqref{eq:noise} and $\|f(X)\|\le1$ give a bound below $2^{110}$ per column. Products and sums are represented by pairs of unsigned $64$-bit words. Even $128$ sources of multiplicity at most $4n$ fit within $128$ bits. The final summation over batches uses unbounded Python integers.
+
+\ssect{Orbits and enclosing the trace}
+The norms of the \emph{exact} columns are constant on orbits generated by translation, site reversal and spin reversal. A translation moves the twisted bond, and rotating an arc about $S^z$ moves it back by a diagonal gauge transformation. Reversal interchanges the two directions of a move, which is complex conjugation on the twist. Spin reversal does the same and sends magnetization $m$ to $-m$. These operations preserve the exact column norms. For each orbit we use the approximation from one representative with its multiplicity. Rounding need not preserve any symmetry.
+
+Let $d_m$ be the dimension of the block at magnetization $m\ge0$, and let $Y$ be the total of the raw quantities with all multiplicities. By the triangle inequality for the stacked column norms,
+\[
+ \left|\sqrt{Z_n(b_0,g)}\,e^{-b_0(c_n-an)/2}
+       -\sqrt{\frac{Y}{8Q_*^2}}\right|
+ \le \left(\sum_{m=0}^n (1+\mathbf1_{m>0})d_m\,\epsilon_{d_m}^2\right)^{1/2}.
+\]
+All signs and the factor of eight here follow from taking the squared Frobenius norm of $f(X)$, whose exponential has half the inverse temperature. The checker clips a negative lower endpoint to zero, squares and restores the exponential factor. \smcode{thermal\_check.py} uses integer square roots and a rational Taylor upper tail. For the comparison vector, the sums are also safe in unsigned $64$ bits because the largest value before an update is below $2^{55}$, the degree is at most $28$, and $A\le4$.

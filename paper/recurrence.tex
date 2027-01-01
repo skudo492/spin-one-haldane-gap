@@ -1,0 +1,109 @@
+\sect{Changing the temperature}\label{sec:change}
+Set $t=7/4$, $b_1=t b_0=175/8$, and $b_k=2^{k-1}b_1$ for $k\ge1$. In subscripts for $R,p,d,r,j$ we display the inverse temperature itself. Write
+\[
+ c_-=1.000052,\quad c_+=1.000125,\quad c_{\rm cut}=1.000067,\quad
+ g_{\rm high}=1.00355.
+\]
+We first record a consequence of~\eqref{eq:power}. If $m$ is even, $b'=t'b$ with $t'\ge1$, and $z\ge m(t'p_b-p_{b'})$, set
+\[
+ f(y)=e^z(1+y)^{t'}-1 .
+\]
+Suppose $r_b(m)\le R$, $j_b(m)\le J$, with $0\le J\le R<1$. The old leading entry is simple. Then
+\begin{align}
+ r_{b'}(m)&\le f(R),\label{eq:f1}\\
+ j_{b'}(m)&\le\{f(R)+3 f((4J-R)/3)\}/4.\label{eq:f2}
+\end{align}
+Indeed, apply~\eqref{eq:power} to both the untwisted and the half-turn trace, using~\eqref{eq:P}. In the second line first increase the true $r$ to $R$ at fixed $j$. The derivative is nonnegative because $r\ge(4j-r)/3$ and $f'$ is nondecreasing. Then increase $j$ to $J$. All powers have positive arguments. This coupling of the two arguments retains cancellation even when the half-turn residual is negative.
+
+\ssect{A bracket at the first colder temperature}
+\begin{claim}\label{check:bracket}
+The initial pressure difference and the first colder radius satisfy
+\[
+ 0\le d_{b_1}\le d_{b_0}<0.00121,\qquad c_-<R_{b_1}<c_+.
+\]
+Also, for $\rho_1=0.87466$ and $\tau_1=0.846$,
+\begin{equation}\label{eq:env1}
+ \bar r_{b_1}(n)\le3\rho_1^n\quad(n\ge48),\qquad
+ \bar j_{b_1}(n)\le\tau_1^n\quad(n\ge18).
+\end{equation}
+\end{claim}
+\begin{proof}[Calculation]
+If $R_{2b_0}\le1$, concentration on the spatial powers of order $28$ would give
+\[
+ g_0^2\le Z_{112}(2b_0)
+ \le 1+\big[(Z^+(28))^2-1\big]^4<g_0^2,
+\]
+by~\eqref{eq:power} and a rational comparison. Now use $d_{b_0}\le 2\log c_0\le2(c_0-1)$ and monotonicity.
+
+Write $\ell_n(b)$ for the vector of trial weight lower bounds at length $n$. With $S$ as in Section~\ref{sec:weights}, compute
+\begin{align*}
+ A_{48}'&=\mathcal A_t(Z^*(48),\ell_{48}(b_0)),\\
+ A_{112}'&=\mathcal A_t(Z^+(112),\ell_{112}(b_0)),\\
+ B_{112}'&=\exp\{112 b_1(1.401484016598-a)\}+S(\ell_{112}(b_1)).
+\end{align*}
+The first two are upper bounds at $b_1$, using the separate momentum-zero trial to justify~\eqref{eq:all}. The last is a lower bound at $b_1$ from disjoint eigenvectors. The following rounded inequalities show the scale of the margins:
+\[
+ A'_{48}<1.007353,\qquad A'_{112}<1.013811,\qquad B'_{112}>1.005932.
+\]
+If $R_{b_1}\le c_-$, the forty-eighth powers would yield
+\[
+ Z_{112}(b_1)\le c_-^{112}+(A'_{48}-c_-^{48})^{7/3}<B_{112}' .
+\]
+The inequality is checked by cubing positive quantities. The other endpoint follows from $R_{b_1}^{112}\le A_{112}'<c_+^{112}$.
+
+Finally $r_{b_1}(48)\le A_{48}'/c_-^{48}-1<3\rho_1^{48}<1$ proves simplicity.
+For $m=18$ use~\eqref{eq:f2} with $R=H(18)$, $J=I(18)$, $e^z=c_0^{18t}/c_-^{18}$. The result is smaller than $\tau_1^{18}$. Lemma~\ref{lem:space} proves~\eqref{eq:env1}.
+\end{proof}
+
+\ssect{Correlating the ground weight with the radius}
+The lower bound on the first ground weight is most useful if it is combined with a compatible upper bound on the later ground weights. We use two cases throughout. Let $g$ bound $w_0(b_0)$ from below at length $112$, and let $\widehat c$ bound $R_{b_1}$ from above:
+\[
+\begin{array}{c|c|cc}
+ \text{case}&\text{hypothesis}&g&\widehat c\\\hline
+ \mathrm{A}&R_{b_1}\le c_{\rm cut}&g_0&c_{\rm cut}\\
+ \mathrm{B}&R_{b_1}>c_{\rm cut}&g_{\rm high}&c_+
+\end{array}
+\]
+For justification in case B, let $Q_1^{\rm A}$ be the right side of~\eqref{eq:direct} with $g=g_0$, $n=112$, $z=Z^+(112)$ and $\ell=\ell_{112}(b_0)$. Its derivation bounds $M_{b_1}(112)$ by $Q_1^{\rm A}/2$ in \emph{both} cases. If $w_0(b_0)\le g_{\rm high}$, then
+\[
+ R_{b_1}^{112}\le Z_{112}(b_1)\le g_{\rm high}^t(1+Q_1^{\rm A}/2)<c_{\rm cut}^{112}.
+\]
+This proves the proposed alternative.
+
+\ssect{An endpoint argument that avoids circular estimates}
+At a level $b=b_k$ suppose $\bar r_b(m)\le3\rho^m$ and $\bar j_b(u)\le\tau^u$, with these bounds also valid at all larger lengths. Here $u\le m<n$ are even and $\tau\le\rho$. In particular the $\bar r$ estimate must be valid already at $u$.
+Suppose $F_b(n)\le Q$ and $d_b\le D_{\rm old}$. We seek a smaller bound $D$ on $d_b$ and bounds at $2b$.
+
+Define $r=3\rho^m$, $s=3\rho^u$, $j=\tau^u$, and
+\begin{equation}\label{eq:fg}
+ f_m(x)=e^{mx}(1+A)-1,\qquad h_u(x)=e^{ux}(1+B)-1,
+ \qquad B=2j+j^2+(s-j)^2/3.
+\end{equation}
+Normally $A=2r+r^2$. At level $k=1$ take instead
+\begin{equation}\label{eq:subtract}
+ y=\ell_m(b)/\widehat c^{\,m},\quad z=r-S(y),\qquad A=2z+z^2+S(y^2).
+\end{equation}
+Indeed the normalized weights $w_i(b)/R_b^m$ have total at most $1+r$, and the trial weights in these units are at least $y$. The extra weight required in~\eqref{eq:all} exists by the separate zero-momentum trial. Equation~\eqref{eq:all} now gives a power sum at most $1+A$. Restoring the new normalization multiplies by $\exp(m d_b)$.
+
+Thus, writing $x=d_b$, equations~\eqref{eq:f1}--\eqref{eq:f2} with $t'=2$ give
+\[
+ r_{2b}(m)\le f_m(x),\qquad j_{2b}(u)\le h_u(x).
+\]
+In the first inequality we include the optional sharpening~\eqref{eq:subtract}. The second uses only the ordinary half-turn average at $u$. We use parameters for which $0\le r\le s<1$ and $A,B\ge0$.
+
+\begin{lemma}[Two endpoints]\label{lem:endpoint}
+Suppose $0<D<D_{\rm old}$, $0<\tau'\le\rho'<1$ and
+\begin{align}
+ f_m(D)&\le3(\rho')^m,\quad h_u(D)\le(\tau')^u,\quad Q+3(\rho')^n<nD,\label{eq:low}\\
+ f_m(D_{\rm old})&\le w,\quad h_u(D_{\rm old})\le w,\quad
+ 0<w<1,\quad Q+3w^{n/m}<nD_{\rm old}.\label{eq:high}
+\end{align}
+Then $d_b<D$, the new leading entry is simple, and the new envelopes with $\rho',\tau'$ hold from $m,u$ respectively.
+\end{lemma}
+\begin{proof}
+The bound at $D_{\rm old}$ gives $r_{2b}(m)<1$. By Lemma~\ref{lem:space}, including extrapolation of $j_{2b}$ from $u$ to $m$,
+\[
+ r_{2b}(n)\le3\max\left\{(f_m(x)/3)^{n/m},\,h_u(x)^{n/u}\right\}.
+\]
+For even $n$, equation~\eqref{eq:F} implies $nx\le Q+r_{2b}(n)$. Subtract $nx$ from $Q$ plus the displayed upper bound. The resulting function of $x$ is convex on $[D,D_{\rm old}]$ because both bases are nonnegative and convex, both powers are at least one, and the maximum preserves convexity. It is strictly negative at the two endpoints by~\eqref{eq:low} and~\eqref{eq:high}, since $n/u\ge n/m$ and $w<1$. No $x$ in this interval is possible. With $x<D$, monotonicity and the first two bounds in~\eqref{eq:low} imply the new envelopes by Lemma~\ref{lem:space}.
+\end{proof}

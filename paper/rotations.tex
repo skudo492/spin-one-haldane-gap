@@ -1,0 +1,62 @@
+\clearpage
+\sect{A uniform bound under all closing-bond rotations}\label{sec:rotations}
+
+A prior public submission by Lutz~\cite{lutzrot} already states the periodic bound $7/20$ at every length. It also treats every proper rotation on the last bond from length $328$. We address the latter question using the pressure estimates above. No additional physical matrices are needed.
+
+\begin{theorem}\label{th:rotations}
+Let $g\in\mathrm{SO}(3)$ act on site zero in the closing interaction of $H_L(g)$ as in Section~2. For every integer $L\ge150$ the ground state is simple and
+\[
+ E_1(L,g)-E_0(L,g)>7/20 .
+\]
+The bound is uniform over all angles and axes.
+\end{theorem}
+
+\ssect{The spatial estimate controls all rotations}
+For a fixed number $q$ of events, the label space of a history is $(\C^3)^{\otimes q}$. Let $U_g$ act on it by $g^{\otimes q}$ at every time tuple. This defines a strongly continuous unitary representation on the orthogonal sum, by approximation with finitely many summands. Simultaneous covariance of the generators, $gG_\alpha g^{-1}=\sum_\nu g_{\nu\alpha}G_\nu$, gives commutation with $X_b$. The same expansion of the exponential as in Section~2 now sums the labels across the last bond with one factor $g_{\nu\alpha}$ per event. This proves~\eqref{eq:spat} for every $g$. The trace is well defined since $X_b^L$ is trace class for $L\ge2$.
+
+At each temperature with a simple positive leading entry, the actual leading eigenspace of $X_b$ is one-dimensional. Indeed the even moments of the effective lists and the operator agree. To see that this also identifies their absolute moments, for each spectrum form the finite measure with atoms of mass $x^4$ at $x^2$, where $x=|\lambda|/R_b$, counted with the appropriate multiplicity. The two measures agree on all monomials, hence on continuous functions on $[0,1]$ by polynomial approximation. The mass at one gives the leading multiplicity, and the test function $z^{(L-4)/2}$ gives the absolute moment for any integer $L\ge4$. Positivity of odd traces fixes the leading sign.
+
+The leading line is real and fixed by the connected group $\mathrm{SO}(3)$. On the remaining eigenspaces the trace of a unitary has modulus at most the dimension. Consequently
+\begin{equation}\label{eq:rotabs}
+ \left|Z_L(b,g)/R_b^L-1\right|\le\bar r_b(L).
+\end{equation}
+For the same rotation at $b$ and $2b$, the purity proof uses only positivity of the thermal weights. Thus~\eqref{eq:cover} and the eight interval tests in Section~7 apply unchanged from $176$ through $9360$, including the intermediate temperature. In Lemma~\ref{lem:tail} keep the induction on the \emph{ordinary} pressures and even moments. On each interval $[N,2N)$ use~\eqref{eq:rotabs} to obtain the same bound $F_b(L,g)<3.6x$. This covers every $L\ge176$.
+
+\clearpage
+\ssect{Filling the interval from 150 to 175}
+For $1\le t\le2$ and any $g$, convexity gives
+\begin{equation}\label{eq:chord}
+ \frac{Z_m(tb,g)}{R_{tb}^m}\le
+ (2-t)e^{m d_b/2}\frac{Z_m(b,g)}{R_b^m}
+ +(t-1)\frac{Z_m(2b,g)}{R_{2b}^m}.
+\end{equation}
+In fact $R_{tb}\ge R_{2b}^{t/2}$ by~\eqref{eq:power}. Divide each weight at $b$ by $R_{2b}^{m/2}$ and apply $x^t\le(2-t)x+(t-1)x^2$ to the resulting numbers. The same inequality holds with the half-turn average $J_m$ in place of $Z_m$.
+
+Set $t=15/8$ and $\beta=t b_1=2625/64$. In each of the first two rows of Table~\ref{tab:strong}, use the old rates $\rho,\tau$ and the output rates $\rho',\tau'$, and take the corresponding pressure cap $D$. For the two rows respectively put $v=0.88661,0.89311$. The following comparisons are rational checks with outward bounds on exponentials:
+\begin{align*}
+ (2-t)\left[e^{mD/2}(1+3\rho^m)-1\right]+(t-1)3(\rho')^m
+   &<3v^m<1,\\
+ e^{uD/2}(1+\tau^u)-1&\le(\tau')^u,\qquad \tau'<v .
+\end{align*}
+By~\eqref{eq:chord} the first line gives simplicity at $tb$ and the second bounds $j_{tb}(u)$. Lemma~\ref{lem:space} gives
+\[
+ \bar r_\beta(L)\le3a_1^L\ (L\ge48),\qquad
+ \bar r_{2\beta}(L)\le3a_2^L\ (L\ge120),\qquad
+ (a_1,a_2)=(0.88661,0.89311).
+\]
+
+Take the \emph{unrotated} $180$-site ring. Use $s,G,\ell$ from the second row of the pressure calculation at the previous temperature $b_1$. Equations~\eqref{eq:rel} and~\eqref{eq:F} at an even length give
+\[
+ d_\beta\le\frac{2\mathcal B_{15/8}(s,\ell/G)+3a_2^{180}}{180}
+   <D_*:=6.25\cdot10^{-9}.
+\]
+The two upper bounds before rounding are below $6.244\cdot10^{-9}$ and $6.044\cdot10^{-9}$ respectively. The code bounds $x^{15/8}$ by bracketing the eighth root of $x^{15}$ on a grid of step $10^{-40}$ using integer comparisons.
+
+\begin{proof}[Completion of Theorem~\ref{th:rotations}]
+For each $150\le L\le175$,~\eqref{eq:rotabs} gives
+\[
+ F_\beta(L,g):=\log\frac{Z_L(\beta,g)^2}{Z_L(2\beta,g)}
+ \le x_L:=L D_*+6a_1^L+\frac{3a_2^L}{1-3a_2^L}.
+\]
+The function \smcode{rotation\_tests} in \smcode{rotations.py} checks all 26 inequalities $e^{7\beta/20}U(x_L)<0.995$. Lemma~\ref{lem:purity} proves the result. All spin-multiplicity arguments in the pressure computation concern ordinary rings. Only the absolute spatial estimate is needed on the rotated rings.
+\end{proof}

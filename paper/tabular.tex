@@ -1,0 +1,37 @@
+\clearpage
+\sect{Compact numerical inputs}\label{app:tables}
+\noindent\textbf{Thermal traces.} At $b_0=12.5$ the four shifted traces are enclosed by the centers below with a common absolute radius $10^{-7}$. This rounding is deliberately wider than the calculated intervals. The separate check in \smcode{tables.py} verifies containment of each raw interval and reruns the scalar proof using only these wider intervals and the trial data.
+\input{data.tex}
+
+\lbl{Additional finite data.}
+For the $48$-site subtraction one may use $E_0(48)/48<-1.401483867580$. The stronger $112$-site ground trial gives~\eqref{eq:g0}. The remaining per-length trial data used in Finite check~\ref{check:short} are supplied in \smcode{rings.json}. The separate check of each number from the trial tensors uses the contractions in Appendix~\ref{app:trials}.
+
+\clearpage
+\sect{Polynomial witnesses}\label{app:poly}
+These entries specify the support and interpolation polynomials without a numerical optimizer. For a support endpoint use the coefficients of $P$ in increasing degree order. No common denominator is required because the test is homogeneous.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+List and end & $P_0$&$P_1$&$P_2$&$P_3$&$P_4$&$P_5$\\\midrule
+$A,\ c_0$&$-17376$&551852&1056610&$-8095066$&$-5249484$&21713673\\
+$V,\ 0.699$&411244&1146411&$-16961515$&$-25801617$&56096747&74876612\\
+$V,\ -0.855$&22184&$-4392855$&1139543&50876799&$-8662518$&$-91522334$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The endpoint $c$ and five nodes $y_j$ in~\eqref{eq:divide} are as follows. Multiply the five node columns by $10^{-6}$. Repeating each node twice in the monic divisor is essential.
+\begin{center}
+\small
+\begin{tabular}{@{}lcrrrrr@{}}
+\toprule
+List, parity& $c$& $10^6y_1$&$10^6y_2$&$10^6y_3$&$10^6y_4$&$10^6y_5$\\\midrule
+$A$, odd&$c_0$&$-490947$&$-256016$&30155&342979&615589\\
+$B$, odd&0.544&$-497843$&$-324142$&$-92231$&124188&320254\\
+$E$, odd&0.714&$-479963$&$-258998$&2733&280430&577352\\
+$V$, odd&0.699&$-815195$&$-501857$&$-141694$&178364&531194\\
+$V$, even&$-0.855$&$-715363$&$-333125$&5058&319609&629172\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $B$ and $E$ endpoints follow from the fourteenth powers. All other upper and lower support endpoints in the table are justified by the three ray tests.

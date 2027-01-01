@@ -1,0 +1,105 @@
+\sect{A finite certificate and the unbounded range}\label{sec:finish}
+\ssect{Seven pressure bounds}
+At each row in Table~\ref{tab:chain}, $D$ is the proposed upper bound for $d_b$ in the given case. The starting $D_{\rm old}$ is $0.00121$. In later rows take the preceding $D$ of the same case, using monotonicity. The first spatial envelopes are~\eqref{eq:env1}. In subsequent rows take $\rho,\tau$ from the preceding row. All entries in the table are rational inputs to inequalities.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrcccc@{}}
+\toprule
+$k$&$b_k$&$n$&$m$&$u$&$D_{\rm A}$&$D_{\rm B}$&$\rho'$&$\tau'$\\
+\midrule
+1&$175/8$&112&48&48&$2.070\cdot10^{-5}$&$2.020\cdot10^{-5}$&.88770&.8753\\
+2&$175/4$&180&120&96&$2.745\cdot10^{-9}$&$2.60\cdot10^{-9}$&.8936&.8825\\
+3&$175/2$&328&256&216&$2.85\cdot10^{-16}$&same&.8964&.8859\\
+4&175&624&528&456&$2.60\cdot10^{-29}$&same&.898&.8875\\
+5&350&1216&1088&944&$4.25\cdot10^{-55}$&same&.89895&.8885\\
+6&700&2368&2192&1920&$2.20\cdot10^{-106}$&same&.8996&.8895\\
+7&1400&4680&4440&3840&$1.20\cdot10^{-208}$&same&.9015&.890\\
+\bottomrule
+\end{tabular}
+\caption{Temperature steps. In each row $D$ bounds the current pressure difference. The last two columns bound the spatial remainders at twice the current inverse temperature, beginning at lengths $m,u$.}\label{tab:chain}
+\end{table}
+
+Here is the prescription for the upper bound $Q_k$ on $F_{b_k}(n)$, always at the $n$ of the current row.
+\begin{enumerate}
+\item For $k=1$ use~\eqref{eq:direct} with $g$ from the case split, $z=Z^+(112)$, $t=7/4$ and the listed $112$-site lower weights.
+\item For $k\ge2$ let $\rho_{\rm prev}$ be the envelope at $b_{k-1}$ and set
+\[
+ x=nD_{\rm old}+6\rho_{\rm prev}^{\,n}.
+\]
+This bounds $F_{b_{k-1}}(n)$ by~\eqref{eq:F} since $n$ is even. The test gives $x<0.6$. Use $s=U(x)$ for the upper bound on $M_{b_{k-1}}(n)$.
+\item For $k=2,3$ take
+\[
+ G=\widehat c^{\,2^{k-2}n}(1+3\rho_{\rm prev}^{\,n}),\qquad
+ Q_k=2\mathcal B_2\big(s,\ell_n(b_{k-1})/G\big).
+\]
+Here $G$ bounds the previous ground weight by the entire partition function, using~\eqref{eq:power}. This is~\eqref{eq:rel}. In rows $4$ through $7$ simply use $Q_k=2s^2$.
+\end{enumerate}
+
+\begin{claim}\label{check:chain}
+In both cases all seven rows satisfy Lemma~\ref{lem:endpoint}, with $w=2mD_{\rm old}$.
+\end{claim}
+\begin{proof}[Calculation]
+The functions in \smcode{ladder.py} follow the preceding prescription. In~\eqref{eq:high} they separately compare $Q_k$ and $3w^{n/m}$ with $nD_{\rm old}/2$, taking an integer power in the latter test. They check all three inequalities of~\eqref{eq:low} using outward bounds. For illustration, in case A the ratios of the left side of the last inequality in~\eqref{eq:low} to its right side are bounded above, in order, by
+\[
+ 0.9997,\quad 0.9984,\quad 0.9940,\quad
+ 0.9761,\quad 0.9672,\quad 0.9722,\quad 0.9440 .
+\]
+The script compares exact fractions. These abbreviated numbers only locate the smaller margins.
+\end{proof}
+Induction now gives all the pressure bounds and spatial envelopes, since the required input lengths are never below the starting lengths of those envelopes.
+
+\ssect{Intervals including odd lengths}
+Suppose $L\in[l,h]$ and at $b,2b$ the respective envelopes have rates $\rho,\rho'$ and both are valid from $l$ onwards. Without a sign assumption on either residual, set
+\begin{equation}\label{eq:cover}
+ x=hD+6\rho^l+\frac{3(\rho')^l}{1-3(\rho')^l}.
+\end{equation}
+When the denominator is positive, $F_b(L)\le x$ follows from~\eqref{eq:F} and $-\log(1-y)\le y/(1-y)$. With the larger pressure cap $D_{\rm A}$, the following checks suffice for both cases:
+\[
+\begin{array}{c|rr|c}
+ b&l&h&\text{upper bound for }e^{b/3}U(x)\\\hline
+ 175/4&193&310&0.919\\
+ 175/2&311&628&0.437\\
+ 175&629&1216&0.342\\
+ 350&1217&2368&0.235\\
+ 700&2369&4680&0.112
+\end{array}
+\]
+These are direct evaluations of~\eqref{eq:cover} and~\eqref{eq:purity}. Consequently $e^{-b\Gap_L}<e^{-b/3}$ on each interval.
+
+\ssect{A length-doubling induction}
+We give the rest of the proof explicitly to avoid extrapolating a trend from a finite computation.
+\begin{lemma}\label{lem:tail}
+Fix $\Delta>0$. Suppose at an even $N\ge4$ and inverse temperature $b$ the leading entry is simple and
+\begin{equation}\label{eq:ind}
+ Nd_b\le x,\qquad r_b(N)\le x/8,\qquad
+ 0<x\le10^{-4},\qquad 16x e^{b\Delta}<1 .
+\end{equation}
+Then $\Gap_L>\Delta$ for every integer $L\ge N$.
+\end{lemma}
+\begin{proof}
+From~\eqref{eq:power} and $d_{2b}\le d_b$,
+\[
+ r_{2b}(N)\le e^x(1+x/8)^2-1\le1.26x,\qquad
+ r_{4b}(N)\le e^x(1+1.26x)^2-1\le3.6x.
+\]
+Both scalar inequalities follow on substituting $e^x\le1/(1-x)$ in the stated range. Thus both new leading entries are simple. Absolute residual sums decrease with length, and at twice the length are at most the squares of the original sums.
+
+For $N\le L<2N$ we obtain $F_b(L)\le 2x+x/4+1.26x/(1-1.26x)<3.6x$. For these small arguments $U(y)\le y/[2(1-y)^2]$ by $1-e^{-y}\le y$ and $\sqrt{1-2y}\ge1-2y$. Hence $M_b(L)\le2x<e^{-b\Delta}$.
+At $2N$ use evenness to get $F_b(2N)\le2x+2(x/8)^2$, so $M_b(2N)\le1.02x$ and $F_{2b}(2N)\le2.1x^2$. It follows that
+\[
+ 2N d_{2b}\le (2.1+3.6^2)x^2<16x^2,\qquad
+ r_{2b}(2N)\le(1.26x)^2<16x^2/8.
+\]
+Replace $(N,b,x)$ by $(2N,2b,16x^2)$. The last expression on the left of~\eqref{eq:ind} becomes the square of its former value. This proves the induction.
+\end{proof}
+
+\begin{proposition}\label{prop:basic}
+For every integer $L\ge2$, $\Gap_L>1/3$.
+\end{proposition}
+\begin{proof}
+Take $\Delta=1/3$.
+Use $(N,b,x)=(4680,1400,6\cdot10^{-205})$.
+The seventh pressure bound and the sixth output envelope give $Nd_b\le4680(1.2\cdot10^{-208})<x$ and $r_b(N)\le3(0.8996)^{4680}<x/8$. The last test in~\eqref{eq:ind} gives a value below $0.450$. Lemma~\ref{lem:tail}, the five intervals, and Finite check~\ref{check:short} with the two elementary cases exhaust all integer lengths. The estimates also prove ground-state simplicity.
+\end{proof}

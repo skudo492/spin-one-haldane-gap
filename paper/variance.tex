@@ -1,0 +1,37 @@
+\sect{Contracting the second energy moment}\label{app:variance}
+Here we give the extra computation used only in Section~\ref{sec:variance}.
+The file \smcode{tensors30.json} uses the same charge rule and dyadic units as in Appendix~\ref{app:trials}, with virtual dimension $30$. The length is $112$. Norms and first moments use the same physical Hamiltonian and Fourier convention. The variance does not change under the scalar energy shift.
+
+\ssect{Connected pieces of two bond insertions}
+To evaluate $\langle\Phi_0,H_n^2\Phi_d\rangle$ expand the square as a sum over \emph{ordered} pairs of bonds. A repeated bond contributes $h^2$ on two sites. Two adjacent distinct bonds contribute $h_{12}h_{23}+h_{23}h_{12}$ on three sites. Two disjoint bonds contribute twice the product of their single insertions. These possibilities exhaust the expansion, including bonds across the periodic seam.
+
+Equivalently tile the sites by the following pieces with a total order of two:
+\[
+\begin{array}{c|c|l}
+ \text{length}&\text{order}&\text{operator}\\\hline
+ 1&0&I\\
+ 2&1&h\\
+ 2&2&h^2\\
+ 3&2&h_{12}h_{23}+h_{23}h_{12}
+\end{array}
+\]
+Give weight two to a tiling with two pieces of order one, and weight one to a single order-two piece. Total orders zero and one give the norm and the first moment. On each piece, sum the products of the physical matrices in the two layers with coefficients from the local operator. This generalizes the definition of $O$ to three sites. Write $D_2,D_3$ for the two order-two matrices in a homogeneous stretch.
+
+For an arc of $a+b$ sites let $W_{a+b}$ be the contraction with the square of its open Hamiltonian. Use the earlier $P,G$, and start with $W_0=W_1=0$, $W_2=D_2$. Splitting the arc at the same cut as before gives
+\begin{align*}
+ W_{a+b}={}&W_aP_b+P_aW_b+2G_aG_b\\
+ &+2G_{a-1}O P_{b-1}+2P_{a-1}O G_{b-1}+P_{a-1}D_2P_{b-1}\\
+ &+P_{a-2}D_3P_{b-1}+P_{a-1}D_3P_{b-2}.
+\end{align*}
+Terms with a negative subscript are omitted. The second line handles a dimer crossing the cut with another disjoint bond, or the repeated crossing bond. The two terms of the last line handle all placements of a crossing trimer.
+
+\ssect{Closing the ring}
+Mark the two defects at $0,d$ for $0\le d\le n/2$. When one piece contains both, enumerate all its positions and contract the complementary homogeneous arc. This includes a single doubly marked site at $d=0$, the shared dimer at $d=1$, and trimers at $d=1,2$. Such a shared piece may contribute even when the charge block for a cut between the two defects is empty.
+
+Otherwise the two marked pieces are disjoint. Suppose they cover $i,j$ sites to the left and right of site zero and $h,k$ sites to the left and right of site $d$. The two homogeneous arcs then have lengths $d-1-j-h$ and $n-d-1-k-i$. Omit negative lengths. For these arcs use $P,G,W$ according to the unassigned orders. Take the trace of the four factors in cyclic order. If two different factors have order one, include the factor two. This enumerates each ordered pair of bonds exactly once, since its connected pieces and the two marked pieces are uniquely determined.
+
+Fourier transform the norm, energy and second-moment sequences as before, giving $v,h',w$. The quantities checked by \smcode{variance.py} are
+\[
+ v>0,\qquad \mu=h'/v+an,\qquad \sigma^2=w/v-(h'/v)^2.
+\]
+The enclosures in \smcode{moments112.json} give upper and lower means and an upper variance in units of $10^{-9}$. They imply the coarser intervals of Finite check~\ref{check:var}. Only those coarser inequalities enter the rest of the proof.

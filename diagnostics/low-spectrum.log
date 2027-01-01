@@ -1,0 +1,49 @@
+finished length 9 magnetization 0
+finished length 9 magnetization 1
+finished length 9 magnetization 2
+finished length 9 magnetization 3
+n 9 twist 0 partial 0.18903296744493 integer estimate 0.18903296744493 absolute difference 4.30211e-15
+n 9 twist 1 partial 1.52658260440148 integer estimate 1.52658260440185 absolute difference 3.72591e-13
+n 9 twist 2 partial 0.98388475613163 integer estimate 0.98388475613158 absolute difference 5.24025e-14
+n 9 twist 3 partial 0.60617601490437 integer estimate 0.60617601490417 absolute difference 1.9873e-13
+finished length 10 magnetization 0
+finished length 10 magnetization 1
+finished length 10 magnetization 2
+finished length 10 magnetization 3
+n 10 twist 0 partial 2.70638209695815 integer estimate 2.70638209695842 absolute difference 2.72227e-13
+n 10 twist 1 partial 0.66941616967457 integer estimate 0.66941616967410 absolute difference 4.77174e-13
+n 10 twist 2 partial 0.99259069901080 integer estimate 0.99259069900996 absolute difference 8.40661e-13
+n 10 twist 3 partial 1.42313075389657 integer estimate 1.42313075389487 absolute difference 1.69442e-12
+finished length 11 magnetization 0
+finished length 11 magnetization 1
+finished length 11 magnetization 2
+finished length 11 magnetization 3
+n 11 twist 0 partial 0.37012580482926 integer estimate 0.37012580482926 absolute difference 1.11022e-15
+n 11 twist 1 partial 1.32058399654505 integer estimate 1.32058399654563 absolute difference 5.7554e-13
+n 11 twist 2 partial 0.99726431053593 integer estimate 0.99726431053576 absolute difference 1.70086e-13
+n 11 twist 3 partial 0.73708606307218 integer estimate 0.73708606307266 absolute difference 4.82947e-13
+finished length 12 magnetization 0
+finished length 12 magnetization 1
+finished length 12 magnetization 2
+finished length 12 magnetization 3
+n 12 twist 0 partial 1.92357158040382 integer estimate 1.92357158040325 absolute difference 5.72653e-13
+n 12 twist 1 partial 0.78284130517464 integer estimate 0.78284130517436 absolute difference 2.76557e-13
+n 12 twist 2 partial 1.00119466433839 integer estimate 1.00119466433737 absolute difference 1.02296e-12
+n 12 twist 3 partial 1.26070444556954 integer estimate 1.26070444557070 absolute difference 1.15641e-12
+finished length 13 magnetization 0
+finished length 13 magnetization 1
+finished length 13 magnetization 2
+finished length 13 magnetization 3
+n 13 twist 0 partial 0.53945323977313 integer estimate 0.53945323977271 absolute difference 4.15445e-13
+n 13 twist 1 partial 1.20613242508523 integer estimate 1.20613242508737 absolute difference 2.14051e-12
+n 13 twist 2 partial 1.00351980026640 integer estimate 1.00351980026601 absolute difference 3.91465e-13
+n 13 twist 3 partial 0.82630138335743 integer estimate 0.82630138335752 absolute difference 8.29337e-14
+finished length 14 magnetization 0
+finished length 14 magnetization 1
+finished length 14 magnetization 2
+finished length 14 magnetization 3
+n 14 twist 0 partial 1.55184996988774 integer estimate 1.55184996989183 absolute difference 4.08562e-12
+n 14 twist 1 partial 0.85821064647036 integer estimate 0.85821064647009 absolute difference 2.61791e-13
+n 14 twist 2 partial 1.00553482902595 integer estimate 1.00553482902417 absolute difference 1.78213e-12
+n 14 twist 3 partial 1.16948283548277 integer estimate 1.16948283548434 absolute difference 1.57474e-12
+Largest discrepancy across 24 traces 4.085620730620576e-12

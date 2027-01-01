@@ -1,0 +1,6 @@
+n 4 columns 52 batches 24 physical mass 324
+n 5 columns 88 batches 32 physical mass 972
+n 6 columns 208 batches 64 physical mass 2916
+n 7 columns 424 batches 116 physical mass 8748
+n 8 columns 1064 batches 284 physical mass 26244
+Exact match with unbounded integers for 1836 columns in 520 batches.

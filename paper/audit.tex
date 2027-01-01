@@ -1,0 +1,18 @@
+\sect{Reproduction and limits of the check}\label{app:audit}
+The archive contains the finite witnesses, the code and this source. Run commands from its \smcode{certificate} directory. The accompanying README gives the build commands for a CPU or CUDA implementation of the same integer recurrence.
+
+\lbl{Scalar verification.}
+Run \smcode{python -B verify.py} without optimized mode. This requires only the standard library. It reads all batch records, checks ranges and contiguous coverage, total orbit masses, coefficient files and moment inequalities, and executes the short-length and pressure tests. It takes the saved trial bounds, comparison run and integer subtotals as inputs. Passing this step alone does not check how those inputs were obtained. An optional \smcode{--basic-only} flag checks just the $1/3$ calculation.
+
+\lbl{Reconstructing the inputs.}
+Run the compiled positive-vector checker, regenerate the traces in a fresh directory, and compare the integer totals by magnetization and twist. Use \smcode{verify.py --trials} with \smcode{python-flint} to regenerate the variational inequalities, and \smcode{--floors} with the path to the comparison executable. The option \smcode{--raw} selects the regenerated directory. The checker rejects missing data. The program treats all proposed upper bounds as comparisons, including the pressure caps in Table~\ref{tab:chain}. See the README for optional independent numerical diagnostics.
+
+\lbl{Outward arithmetic.}
+The scalar checks use rational arithmetic. Square roots are enclosed by scaled integer square roots. A power $7/4$ uses two such roots of a seventh power. To evaluate an exponential on $[0,1]$, sum through degree $43$ and bound the remaining tail by the degree-$43$ term times $x/(44-x)$. Larger positive arguments use repeated halving and squaring, and negative arguments use reciprocals. For the upper bound on $U(x)$ the numerator argument $1-e^{-x}$ is bounded by $x-x^2/2+x^3/6$ and the denominator uses a lower square root. For tiny positive exponents in the recurrence use
+\[
+ e^x-1\le x+\tfrac12 x^2+\frac{x^3}{6(1-x/4)}\qquad(0\le x<1).
+\]
+The main scalar grids use $40$ or $560$ decimal places after the point. Every grid conversion has a specified direction. Floating-point formatting in the checker is for printed diagnostics only. Three separate programs in the diagnostics directory check the coefficient error via modified Bessel functions, reconstruct the short-ring estimates by Hermite interpolation, and read the pressure tables back from the manuscript for an Arb evaluation.
+
+\lbl{Scope of verification.}
+The proof depends on the mathematical argument and on correct evaluation of the finite inequalities. It uses neither a conjectured dispersion relation nor a model of finite-size corrections. A successful run is a computational check of these particular inequalities. It is not a machine-checked derivation of the analytic lemmas. The integer generator, its compiler and hardware, the Python interpreter and the ball arithmetic implementation are part of the computational trust base.

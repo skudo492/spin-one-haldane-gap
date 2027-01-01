@@ -1,0 +1,130 @@
+\clearpage
+\sect{A variance constraint raises the bound to 0.35}\label{sec:variance}
+The input to the first step is particularly sensitive to the allocation of the unused Gibbs mass. We can restrict that allocation by using a second energy moment at just three momenta. This calculation uses the same thermal data as Proposition~\ref{prop:basic}.
+
+\ssect{Separating the two lowest energies within one sector}
+Throughout this subsection $n=112$ and energies include the shift $an$. In the subspace of momentum $2\pi(56+i)/112$ and total magnetization one, denote the two smallest shifted energies, with multiplicity, by $\lambda_{i,1}\le\lambda_{i,2}$. Let $v_i$ be a normalized finite trial in this subspace. Write $\mu_i$ for its shifted energy expectation and $\sigma_i^2$ for its variance.
+
+\begin{claim}\label{check:var}
+The dimension-$30$ tensors of Appendix~\ref{app:variance} yield
+\[
+ (h_i-1)10^{-6}\le\mu_i\le h_i10^{-6},\qquad
+ (h_0,h_1,h_2,h_3,h_4)=(410300,432984,494658,582616,686180).
+\]
+At $i=0,1,2$ respectively, the variances are at most $290,300,330$ in units of $10^{-6}$.
+\end{claim}
+
+Use the five new energy upper bounds at indices $0$ through $4$ and keep the previous bounds at indices $5$ through $10$. As before let $\ell_i$ be the rounded-down weight for one member of the $i$th group, and take $g$ from the two cases in Section~5.2. For the rest of this step the weights are absolute. Put
+\[
+ W=Z^+(112)-g-S(\ell),\qquad v_i^{\rm ex}=c_i\big(e^{-b_0\lambda_{i,1}}-\ell_i\big).
+\]
+Each excess $v_i^{\rm ex}$ is nonnegative. Use the constants
+\begin{equation}\label{eq:varianceinputs}
+\begin{array}{c|rccc}
+ i& c_i&z_i&L_i&U_i\\ \hline
+ 0&3&0.00055&0.40788&0.5322\\
+ 1&6&0.00066&0.43106&0.5900\\
+ 2&6&0.00058&0.49105&0.5883
+\end{array}
+\end{equation}
+\begin{lemma}\label{lem:temple}
+At these three momenta, $v_i^{\rm ex}\le z_i$ in both cases.
+\end{lemma}
+\begin{proof}
+The calculation in \smcode{refinement.py} checks $z_0+z_1+z_2<W<0.00442$ and
+\begin{align*}
+ e^{-b_0L_i}&<\ell_i+z_i/c_i,&
+ W-z_i&<c_i e^{-b_0U_i},\\
+ L_i&<\mu_i<U_i,&
+ \sigma_i^2&<(\mu_i-L_i)(U_i-\mu_i).
+\end{align*}
+For the last product the lower and upper endpoints of the mean interval are used in the first and second factors respectively. If $v_i^{\rm ex}>z_i$, then $\lambda_{i,1}<L_i$. A second eigenvector in this sector would bring an additional $c_i$ members of shifted weight $e^{-b_0\lambda_{i,2}}$ each. In the degenerate case this count still holds because lowering is injective on the magnetization-one eigenspace and its second iterate is injective there as well. At a non-self-conjugate momentum include the conjugate sector. None of these extra vectors was used in $S(\ell)$ or the unique ground state. The remaining weight is smaller than $W-z_i$, so $\lambda_{i,2}>U_i$.
+
+The sector therefore has no spectrum in $(L_i,U_i)$. For $K=H_n+anI$ restricted to the sector, $(K-L_i I)(K-U_i I)$ would be positive semidefinite. Its expectation equals $\sigma_i^2-(\mu_i-L_i)(U_i-\mu_i)$, a contradiction.
+\end{proof}
+
+\ssect{A three-dimensional convex maximization}
+Put $t=7/4$ and $D_t(y,x,c)=c[(x+y/c)^t-x^t]$. For $0\le y_i\le z_i$, $0\le i\le2$, let $v=W-y_0-y_1-y_2$. The additional $t$th power sum, beyond $S(\ell^t)$, is at most the maximum of
+\begin{equation}\label{eq:box}
+ \sum_{i=0}^2D_t(y_i,\ell_i,c_i)+\max\{v^t,D_t(v,\ell_3,6)\}.
+\end{equation}
+Indeed, condition on the exact three excesses and apply the argument of Lemma~\ref{lem:allocation} to the others. The remaining listed groups have size six and lower bounds at most $\ell_3$. The whole box has $v>0$. Since~\eqref{eq:box} is convex, the maximum is attained at one of its eight vertices. Denoting that maximum by $P$, replace the previous first step by
+\begin{equation}\label{eq:newQ}
+ Q_1=\frac{2}{g^t}\big(S(\ell^t)+P\big).
+\end{equation}
+This bounds $2M_{b_1}(112)$ as well as $F_{b_1}(112)$. It yields $Q_1<0.002120$ in case A and $Q_1<0.002087$ in case B. The radius split of Section~5.2 remains valid. No assumption about the spin or the momentum of the global first excitation has been added.
+
+\ssect{A second application of the endpoint lemma}
+Use the same $\rho_1,\tau_1,D_{\rm old}$, the same $48$-site subtraction for the spatial bound, and the same procedure for subsequent $Q_k$ as in Section~6.1. Change the first $Q_1$ as in~\eqref{eq:newQ}. The rational tests~\eqref{eq:low} and~\eqref{eq:high} now give Table~\ref{tab:strong}. The bounds for the first three $D$ values are substantially smaller than before. Later rows retain that improvement through squaring.
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrcccc@{}}
+\toprule
+$k$&$b_k$&$n$&$m$&$u$&$D_{\rm A}$&$D_{\rm B}$&$\rho'$&$\tau'$\\
+\midrule
+1&$175/8$&112&48&48&$1.898\cdot10^{-5}$&$1.87\cdot10^{-5}$&.88770&.8753\\
+2&$175/4$&180&120&96&$2.05\cdot10^{-9}$&$1.995\cdot10^{-9}$&.8936&.8825\\
+3&$175/2$&328&256&216&$7.45\cdot10^{-17}$&same&.8961&.886\\
+4&175&624&528&456&$1.76\cdot10^{-30}$&same&.8973&.888\\
+5&350&1216&1088&944&$1.91\cdot10^{-57}$&same&.8979&.889\\
+6&700&2368&2192&1920&$4.35\cdot10^{-111}$&same&.8982&.890\\
+7&1400&4680&4440&3840&$4.50\cdot10^{-218}$&same&.8984&.891\\
+8&2800&9360&9000&7680&$9.70\cdot10^{-432}$&same&.8985&.892\\
+\bottomrule
+\end{tabular}
+\caption{The variance-assisted sequence. Each row gives the current pressure bound and the two spatial rates at the next inverse temperature.}\label{tab:strong}
+\end{table}
+
+\begin{claim}\label{check:strong}
+For both cases the hypotheses of Lemma~\ref{lem:endpoint} hold at every row of Table~\ref{tab:strong}, with $w=2m D_{\rm old}$. The largest ratio in the three lower-endpoint tests is less than $0.9995$.
+\end{claim}
+The second calculation calls the same endpoint test. It does not use the numerical pressure caps of Table~\ref{tab:chain}. The first three variance bounds enter only through the eight-vertex computation.
+
+\ssect{One intermediate inverse temperature}
+An extra inverse temperature covers $210\le L\le310$. Let $b=b_2=175/4$, $t=5/4$, $b_{\circ}=tb$. For $1\le t\le2$, applying~\eqref{eq:power} with multiplier $2/t$ at $tb$ gives
+\[
+ t p_b-p_{tb}\le t d_b/2\le d_b.
+\]
+Consequently $\bar r_{b_{\circ}}(n)\le3(0.8936)^n$ for $n\ge120$. To see this, repeat the spatial estimates at $m=120,u=96$ in row 2 with the same exponential factor $e^{mD}$ or $e^{uD}$. The untwisted bound increases with $t$. The half-turn average is convex in $t$, and its value at $t=2$ dominates that at $t=1$ since $2j+j^2+(s-j)^2/3\ge j$. Thus both bounds follow from the tests already made at $t=2$. Row 2 used no trial subtraction in the spatial estimates.
+
+For even $n\ge120$ put $r=3(0.8936)^n$ and
+\[
+ Y(n)=\exp(nD_3)(1+r)^2-1,\qquad D_3=7.45\cdot10^{-17}.
+\]
+Applying the same comparison at $b_3=2b$ gives $r_{2b_{\circ}}(n)\le Y(n)$.
+At $n=328$ the input $s,G,\ell$ for row 3 of Table~\ref{tab:strong} also gives
+\[
+ d_{b_{\circ}}\le
+ \big[2\mathcal B_{5/4}(s,\ell/G)+Y(328)\big]/328
+ < 2.52\cdot10^{-11}
+\]
+by~\eqref{eq:rel} and~\eqref{eq:F}. Since $Y(210)<1$, it bounds the absolute residual at every length from $210$ on. Therefore for the whole interval one may use
+\[
+ F_{b_{\circ}}(L)\le 310(2.52\cdot10^{-11})+6(0.8936)^{210}
+                  +Y(210)/(1-Y(210)).
+\]
+
+\ssect{Conclusion for all lengths}
+Let $\Delta=7/20$. For $4\le L\le175$, repeat Finite check~\ref{check:short} with $e^{b_0\Delta}$ in place of $e^{b_0/3}$. All inequalities remain strict. The two smaller lengths were settled directly. With the preceding intermediate-temperature estimate in its designated row and~\eqref{eq:cover} elsewhere, the remaining finite tests give
+\[
+\begin{array}{r|rr|c}
+ b&l&h&\text{upper bound for }e^{b\Delta}U(x)\\\hline
+ 175/4&176&199&0.939\\
+ 175/4&200&209&0.959\\
+ 875/16&210&310&0.871\\
+ 175/2&311&628&0.551\\
+ 175&629&1216&0.430\\
+ 350&1217&2368&0.360\\
+ 700&2369&4680&0.258\\
+ 1400&4681&9360&0.135
+\end{array}
+\]
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+These checks imply $e^{-b\Gap_L}<e^{-b\Delta}$ for each of the indicated lengths. Apply Lemma~\ref{lem:tail} at $(N,b,x)=(9360,2800,10^{-427})$. The last pressure bound and the previous output rate give
+\[
+ Nd_b\le9360(9.70\cdot10^{-432})<x,\qquad
+ r_b(N)\le3(0.8984)^{9360}<x/8 .
+\]
+The last test in~\eqref{eq:ind} gives $16xe^{980}<0.650$. This proves the strict bound and simplicity at every remaining integer length.
+\end{proof}

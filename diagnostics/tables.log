@@ -1,0 +1,2 @@
+Using recorded trial bounds. Use --trials to reconstruct them.
+Both printed tables agree. All downstream checks pass on the wider trace intervals.

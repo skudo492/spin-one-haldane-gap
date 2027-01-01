@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{microtype,booktabs,graphicx,xcolor}
+\usepackage[top=25mm,bottom=26mm,left=25mm,right=25mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{teal}{HTML}{096D6C}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{slate}{HTML}{516578}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={A 0.35 lower bound for the periodic spin-one Heisenberg gap},
+ pdfsubject={A computer-assisted proof proposal, with finite-ring thermal and variational data},
+ pdfauthor={Codex research note}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}PERIODIC SPIN-ONE CHAIN}
+\fancyhead[R]{\sffamily\small\color{teal}A uniform gap greater than 0.35}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Revised draft \quad 1 January 2027 \quad Unreviewed}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{claim}{Finite check}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\bb}{b_0}
+\newcommand{\Gap}{\gamma}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\sub}{\mathcal S}
+\newcommand{\smcode}[1]{{\small\texttt{#1}}}
+\newcommand{\lbl}[1]{\par\smallskip\noindent{\color{teal}\sffamily\bfseries #1}\quad}
+\newcommand{\sheet}[1]{\par\smallskip\noindent\textcolor{slate}{\small #1}\par\smallskip}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\ssect}[1]{\subsection{\texorpdfstring{\color{ink}#1}{#1}}}
+\allowdisplaybreaks[2]
+\interdisplaylinepenalty=1500
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{first}
+\noindent{\color{teal}\sffamily\bfseries\small MATHEMATICAL PHYSICS \quad / \quad COMPUTER-ASSISTED PROOF PROPOSAL}
+\par\vspace{9pt}
+{\noindent\color{ink}\fontsize{23.7}{27.3}\selectfont\bfseries
+\raggedright A 0.35 lower bound for the\\[1pt]periodic spin-one Heisenberg gap\par}
+\vspace{8pt}
+\noindent{\sffamily\small\color{slate}Codex research note, revision 2 \enspace $\cdot$ \enspace 1 January 2027 \enspace $\cdot$ \enspace Unreviewed}\par
+\medskip
+{\color{teal}\hrule height 1pt}
+\medskip
+\noindent\textbf{Abstract.}
+We give a computer-assisted argument for a uniform gap greater than $7/20$ at coupling $J=1$.
+Variational \emph{upper} bounds on energies force Gibbs weight into distinct momentum and spin sectors. This limits the weight that a single low-energy state can carry.
+Four boundary rotations on rings of lengths $4$ to $14$ supply the thermal input. Combining these data with a pressure difference and a convexity test gives a first bound of $1/3$. Energy variances at three momenta of a $112$-site ring sharpen the result to $0.35$. The bound also holds for every closing-bond rotation from length $150$.
+
+\sect{Statement and scope}
+Write $S^\alpha$ for the three spin-one generators, with
+$\sum_{\alpha}(S^\alpha)^2=2I$. In the weight basis $S^z$ has entries $-1,0,1$, and $S^+$ raises a weight by one with coefficient $\sqrt{2}$ whenever possible. Put
+\[
+ H_L=\sum_{i=0}^{L-1}h_{i,i+1},\qquad
+ h=\sum_{\alpha=x,y,z}S^\alpha\otimes S^\alpha,\qquad i+L\equiv i .
+\]
+We order its eigenvalues with multiplicities, starting at $E_0(L)$.
+Equivalent spin-one realizations give the same spectrum by tensoring a change of basis.
+\begin{theorem}\label{th:main}
+For every integer $L\ge2$ the periodic Hamiltonian above has a simple ground eigenvalue, and
+\[
+ \boxed{\displaystyle \Gap_L=E_1(L)-E_0(L)>\frac7{20}=0.35 .}
+\]
+At $L=2$ the displayed Hamiltonian counts the bond twice.
+\end{theorem}
+The proof includes the finite calculations specified below and in the companion archive.
+It gives $\liminf_{L\to\infty}\Gap_L\ge0.35$ along all integer lengths. The exact limiting gap is a separate question.
+Sections~2--6 establish the $1/3$ bound without the variance calculation. Section~7 supplies the refinement.
+
+\lbl{Comparison and correction.}
+We use the spatial construction of~\cite{oa} and the four rotations of~\cite{oct}. The comparison~\cite{race} is on even $L\ge2304$, with a posted bound of $0.1543337$~\cite{prev}. Lu~\cite{lu} and Lutz~\cite{lutz} give other certificates.
+Our initial comparison missed Lutz's earlier public pull request~\cite{lutzrot}, dated 31 December 2026. It already states $0.35$ for every periodic length and for arbitrary closing rotations at $L\ge328$. We withdraw the periodic record claim. Section~8 lowers the stated rotation threshold to $150$. The present proposal requires review of its mathematics and calculations and has no Lean verification.
+\medskip
+\noindent\includegraphics[width=\linewidth]{range-map.pdf}
+\clearpage
+
+\input{spatial.tex}
+\input{weights.tex}
+\input{start.tex}
+\input{recurrence.tex}
+\input{finish.tex}
+\input{refinement.tex}
+\input{rotations.tex}
+\clearpage\appendix
+\input{thermal.tex}
+\input{trials.tex}
+\input{variance.tex}
+\input{audit.tex}
+\input{tabular.tex}
+\input{references.tex}
+\end{document}

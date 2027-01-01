@@ -1,0 +1,8 @@
+Using recorded trial bounds. Use --trials to reconstruct them.
+Rejected: inflated upper endpoint for Z14
+Rejected: discarded 48-site momentum data
+Rejected: halved pressure cap, basic
+Rejected: halved pressure cap, variance
+Rejected: discarded 192-site trial information
+Rejected: unjustified 0.38 target
+All six negative controls were rejected. The saved data were unchanged.

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+*.exe
+*.obj
+*.o
+*.aux
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+certificate/fresh/
+certificate/floorcheck
+certificate/scalar
+certificate/gpu16
+.DS_Store

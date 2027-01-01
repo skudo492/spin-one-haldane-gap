@@ -1,0 +1,77 @@
+\sect{Finite momentum trials}\label{app:trials}
+\ssect{Vectors and selection rules}
+A periodic matrix-product vector~\cite{mps} has amplitudes
+\[
+ \Psi_A(s)=\tr(A^{s_0}A^{s_1}\cdots A^{s_{n-1}}).
+\]
+For the second trial let $\Phi_d$ denote the same expression with a single $A^{s_d}$ replaced by $B^{s_d}$. The momentum ansatz~\cite{exc} used here is
+\begin{equation}\label{eq:trial}
+ \Phi(k)=\sum_{d=0}^{n-1}e^{2\pi i kd/n}\Phi_d.
+\end{equation}
+The choice of translation direction sets the sign of the momentum. We use both signs through complex conjugation. The matrices are real. Give a virtual index $i$ a charge $q_i$. The trial file enforces
+\[
+ A^s_{ij}\ne0\ \Longrightarrow\ q_j-q_i=2s,\qquad
+ B^s_{ij}\ne0\ \Longrightarrow\ q_j-q_i=2(s-1).
+\]
+The trace closes the index path, so $\Psi_A$ has magnetization zero and $\Phi(k)$ has magnetization one, as required.
+
+The two sets of matrices in \smcode{tensors70.json} have virtual dimensions $70$ and $26$. The first set contains just $A$ and supplies~\eqref{eq:g0}. The second contains $A,B$ and supplies the remaining trials. A sparse record $[s+1,i,j,v]$ specifies $2^{-28}v$ in entry $(i,j)$ for spin $s$, with zero-based indices. Unlisted entries are zero.
+These dyadics specify the vectors exactly. The search started from the spin multiplets and integer trial parametrization of~\cite{oa}, enlarged the virtual spaces for the ground trial, and optimized the energy per bond. A momentum-$\pi$ single-site replacement was selected by a generalized eigenvalue calculation. These searches used floating-point numbers. All accepted energies are recomputed on the finite periodic rings from the dyadics.
+
+\ssect{Contraction identities}
+Use first and second amplitude layers in that order. For triples of matrices define
+\[
+ T(X,Y)=\sum_s X^s\otimes Y^s,\qquad
+ O(X,Y;Z,W)=\sum_{s,t,u,v} h_{st,uv}\,(X^s Z^t)\otimes(Y^u W^v).
+\]
+Here $h_{st,st}=st$ and $h_{s+1,t-1;st}=h_{st;s+1,t-1}=1$ on legal moves, with all other entries zero. Put $T=T(A,A)$ and $O=O(A,A;A,A)$. On a homogeneous arc of length $r$ set
+\[
+ P_r=T^r,\qquad
+ G_r=\sum_{i=0}^{r-2} P_i O P_{r-2-i},\qquad G_0=G_1=0.
+\]
+These are computed by splitting $r=a+b$ with $a,b\ge1$. In particular
+\[
+ G_{a+b}=G_a P_b+P_a G_b+P_{a-1}O P_{b-1}.
+\]
+The ground vector has squared norm $\tr P_n$ and energy per bond $\tr(O P_{n-2})/\tr P_n$. Equivalently the numerator for the per-bond energy is $\tr G_n/(n-1)$ by cyclicity.
+
+For the excitation calculation define $N_d=\langle\Phi_0,\Phi_d\rangle$ and $H_d=\langle\Phi_0,H_n\Phi_d\rangle$. To avoid confusion, $H_d$ in the remainder of this appendix denotes this scalar matrix element only. The code uses
+\[
+ K=T(B,A),\quad J=T(A,B),\quad
+ K_L=O(A,A;B,A),\quad K_R=O(B,A;A,A),
+\]
+\[
+ J_L=O(A,A;A,B),\qquad J_R=O(A,B;A,A).
+\]
+For coincident defects put $C_0=T(B,B)$, $D_0=0$, $E_0=O(B,B;A,A)+O(A,A;B,B)$. For $1\le d\le\lfloor n/2\rfloor$ set $x=d-1$ and
+\begin{align*}
+ C_d&=K P_x J,\\
+ D_d&=\begin{cases}
+ O(B,A;A,B),&x=0,\\
+ K G_x J+K_R P_{x-1}J+K P_{x-1}J_L,&x\ge1,
+ \end{cases}\\
+ E_d&=K_L P_x J+K P_x J_R.
+\end{align*}
+With $y=n-1-d$ we have, including $d=0$,
+\begin{equation}\label{eq:contract}
+ N_d=\tr(C_d P_y),\qquad
+ H_d=\tr(D_d P_y+C_d G_y+E_d P_{y-1}).
+\end{equation}
+Indeed, a Hamiltonian bond is inside the first arc, inside the second, or touches a defect. The shared bond at $d=1$ contributes once through $D_1$. The formulas result from distributing the bond insertion among these possibilities and using cyclicity.
+
+Both sequences are real and satisfy $a_d=a_{n-d}$ for $1\le d<n$ by translation invariance and symmetry. Thus for $a=N,H$ the Fourier coefficient is
+\[
+ \widehat a(k)=a_0+2\sum_{1\le d<n/2}a_d\cos(2\pi kd/n)
+             +\mathbf1_{2\mid n}(-1)^k a_{n/2},
+\]
+with the last term used only for even $n$. The norm squared of~\eqref{eq:trial} is $n\widehat N(k)$. Provided it is positive the shifted Rayleigh quotient is $\widehat H(k)/\widehat N(k)+an$, with $a=700741/500000$ in this last expression.
+
+\ssect{Evaluation and rounding}
+On the doubled virtual indices use the difference $\delta=q_i-q_j$. The homogeneous matrices $T,O$ preserve it. For a starting value $\delta$, a noncoincident ordinary cut between the defects has difference $\delta-2$. When there is no such block the direct shared-bond term $O(B,A;A,B)$ must still be included. The calculation implements this exception explicitly. All difference blocks are summed.
+
+The code uses Arb real ball arithmetic~\cite{arb} at $144$ bits, including ball enclosures of the cosines. Every squared norm is checked positive. The file \smcode{rings.json} stores at each length the floor bound on minus the ground trial energy per bond in units of $10^{-12}$ and the upper bounds on the shifted excited energies in units of $10^{-9}$. The second calculation at $n=328$ is in \smcode{magnon328.json}. At $8\le n\le192$, the last index is
+$K=\min(\lfloor(n-1)/2\rfloor,1+\lfloor n/12\rfloor)$.
+For $n=328$ use $K=19$.
+The raw inequalities are checked by multiplying the energy enclosure by the scale and comparing with the stored integer. The rounded directions give lower bounds for the Gibbs weights.
+
+In \smcode{batch\_trials.py} the left factors of~\eqref{eq:contract} are reused for different right lengths. The equality $\tr(XY)=\mathrm{vec}(X)^{\mathsf T}\mathrm{vec}(Y^{\mathsf T})$ permits simultaneous evaluation by rectangular matrix multiplication. The longer single ring uses the direct contractions in \smcode{trials.py}. A separate small-ring test enumerates the physical amplitudes without any transfer blocks.

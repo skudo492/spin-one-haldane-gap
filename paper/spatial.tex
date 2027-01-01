@@ -1,0 +1,91 @@
+\sect{The two spectra of a thermal trace}\label{sec:transfer}
+Fix $a=700741/500000$. For a proper rotation $g$, let $H_n(g)$ have the same bonds as $H_n$, with the spin at site zero rotated by $g$ on the closing bond only. Write
+\[
+ Z_n(b,g)=\Tr e^{-b(H_n(g)+anI)},\qquad Z_n(b)=Z_n(b,1),\qquad b>0.
+\]
+All these traces are strictly positive. Conjugating every physical spin by the same rotation shows that only the rotation angle of $g$ matters. Write $P,C,Q$ for the angles $\pi,2\pi/3,\pi/2$, respectively. Symbols for raw traces or moments in this section always refer to the same $b$.
+
+\ssect{The spatial operator}
+We recall the construction of~\cite{oa}, including the sign of the interaction.
+In the Cartesian realization take $S^\alpha=iG_\alpha$, with $G_\alpha v=e_\alpha\times v$ real and skew-symmetric. Thus $-h=\sum_\alpha G_\alpha\otimes G_\alpha$. A history on a bond is a finite list of ordered times in $(0,b)$, each with a label $\alpha\in\{x,y,z\}$. The history space carries Lebesgue measure on each ordered simplex and counting measure on the labels. The empty list has mass one. The total mass is $e^{3b}$.
+
+On the complex $L^2$ space of these histories take the integral kernel
+\[
+ e^{-ab}\tr(G_{\alpha_1}\cdots G_{\alpha_q})
+\]
+where the labels are read in increasing time in the merge of the two arguments. Use the identity for an empty product and set the kernel to zero at time collisions. This gives a real symmetric Hilbert--Schmidt operator $X_b$, since the absolute value of the kernel is at most $3e^{-ab}$. A proper signed permutation $g$ acts by permuting all labels and multiplying by their accumulated signs. The resulting unitaries $U_g$ commute with $X_b$ by simultaneous covariance of the $G_\alpha$.
+
+In the trace of the product around an $n$-cycle each bond event supplies one factor at each endpoint. Sorting all events globally partitions the product of simplexes, up to null sets, into the terms of the exponential series. The space trace at a site reads precisely the merged histories incident there. Inserting $U_g$ on one bond rotates the corresponding factors at one endpoint. The inverse orientation gives the same trace. The bound on the kernel and the finite measure justify rearrangement, and the trace formula for a product of Hilbert--Schmidt operators justifies the cycle integral. Hence
+\begin{equation}\label{eq:spat}
+ Z_n(b,g)=\Tr(X_b^n U_g),\qquad n\ge4 .
+\end{equation}
+In particular the untwisted traces are power sums of real eigenvalues. All the sums below are absolutely convergent by square summability.
+
+\ssect{Four lists and two residuals}
+The proper cube rotations act as $S_4$ on the body diagonals. On each eigenspace for a nonzero eigenvalue, use the following characters. The two half-turn classes have axes through faces and through edges.
+\[
+\begin{array}{c|rrrrr}
+ &1&P_f&P_e&C&Q\\ \hline
+ \text{class size}&1&3&6&8&6\\ \hline
+ A&1&1&1&1&1\\
+ B&1&1&-1&1&-1\\
+ E&2&2&0&-1&0\\
+ T&3&-1&1&0&-1\\
+ V&3&-1&-1&0&1
+\end{array}
+\]
+The rows come from the trivial and sign representations, the action on the three pairings with constants removed, and the standard representation and its sign twist. Write $A_n,\ldots,V_n$ for the moments using the multiplicity of each representation, before multiplication by its dimension. Equality of the two physical half-turn traces gives $T_n=B_n+E_n$. Thus the identities used in~\cite{oct} read
+\begin{align}
+ Z_n&=A_n+4B_n+5E_n+3V_n, &
+ Z_n(P)&=A_n+E_n-V_n, \label{eq:sector}\\
+ Z_n(C)&=A_n+B_n-E_n, &
+ Z_n(Q)&=A_n-2B_n-E_n+V_n. \notag
+\end{align}
+For computing inputs the inverse is
+\[
+\begin{pmatrix} A_n\\ B_n\\ E_n\\ V_n\end{pmatrix}
+=\frac1{24}
+\begin{pmatrix}
+1&9&8&6\\1&-3&8&-6\\2&6&-8&0\\3&-9&0&6
+\end{pmatrix}
+\begin{pmatrix} Z_n\\Z_n(P)\\Z_n(C)\\Z_n(Q)\end{pmatrix}.
+\]
+We may work throughout with the four lists and their effective multiplicities $1,4,5,3$. Their even moments agree with the full spatial moments. In particular their maximum absolute value is $R_b=\|X_b\|>0$. Denote $p_b=\log R_b$ and
+\[
+ r_b(n)=Z_n(b)/R_b^n-1,\qquad
+ J_n=(Z_n+3 Z_n(P))/4=A_n+B_n+2E_n,\qquad
+ j_b(n)=J_n/R_b^n-1 .
+\]
+For even $m$, $r_b(m)\ge0$. If $r_b(m)<1$ for any even $m$, just one entry in the four lists attains $R_b$ in modulus, and it lies in $A$. It is positive, since a negative dominant entry would eventually make odd $Z_n$ negative. This uses compactness and absolute convergence to divide by $R_b^n$ and let $n$ tend to infinity. With this simple leading entry,
+\begin{equation}\label{eq:P}
+ 0\le j_b(m)\le r_b(m),\qquad
+ Z_m(b,P)/R_b^m=1+(4j_b(m)-r_b(m))/3 .
+\end{equation}
+For general $n$ write $\bar r_b(n)$ for the sum of absolute normalized $n$th powers after removing the leading entry, with the effective multiplicities. Define $\bar j_b$ similarly. They bound the absolute values of the signed remainders and agree with them at even lengths.
+
+\begin{lemma}[Spatial extrapolation]\label{lem:space}
+At an even $m$ with a simple leading entry, put $v=\max\{r_b(m)/3,j_b(m)\}$. For every integer $n\ge m$,
+\[
+ \bar r_b(n)\le 3v^{n/m},\qquad
+ \bar j_b(n)\le j_b(m)^{n/m}.
+\]
+In particular, bounds $r_b(m)\le3\rho^m$, $j_b(u)\le\tau^u$ at even $u\le m$ with $\tau\le\rho$ give $\bar r_b(n)\le3\rho^n$ for $n\ge m$, and $\bar j_b(n)\le\tau^n$ for $n\ge u$.
+\end{lemma}
+\begin{proof}
+For each residual entry in $A$ its absolute normalized $m$th power is at most $j_b(m)$. Every other entry has multiplicity at least three in $Z$, so its corresponding power is at most $r_b(m)/3$. Multiply these estimates for the extra $n-m$ powers and sum. The second inequality follows by concentrating nonnegative masses of fixed sum into one entry.
+\end{proof}
+
+\ssect{The pressure difference}
+For the physical Gibbs weights of the untwisted ring set
+\[
+ F_b(n)=\log\frac{Z_n(b)^2}{Z_n(2b)},\qquad d_b=2p_b-p_{2b}.
+\]
+Then
+\begin{equation}\label{eq:F}
+ F_b(n)=n d_b+2\log(1+r_b(n))-\log(1+r_{2b}(n)).
+\end{equation}
+Even without simplicity, $Z_{2k}(b)^{1/(2k)}\to R_b$, by the norm limit of the power sums. Thus $d_b$ is the limit of $F_b(n)/n$ along even $n$. The reciprocal purity has logarithm $F_b(n)\ge0$. This quantity decreases in $b$ by convexity of $\log Z_n(b)$, whose derivative is increasing. It follows that $d_b\ge0$ is nonincreasing. More generally the power inequality for positive weights gives
+\begin{equation}\label{eq:power}
+ Z_n(tb,g)\le Z_n(b,g)^t,\qquad p_{tb}\le t p_b \quad(t\ge1).
+\end{equation}
+The pressure difference will be estimated with the length free to change at each temperature.
